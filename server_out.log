@@ -1,0 +1,82 @@
+APIMOVE rodando em http://localhost:8000
+Proxy ativo: /api/* -> Intelbras API
+Logs locais: /api/v1/local/logs <- C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\APIMOVE\logs\ocpp.log
+Pressione Ctrl+C para parar.
+[LOGIN] Attempt login for cve-api@intelbras.com.br
+[LOGIN] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/transactions
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/charge_data
+[PROXY] -> 200
+[OCPP TEST] POST https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints/MOVE_LAB_INTELBRAS03/get_configuration
+[OCPP TEST] -> 404
+[LOGIN] Attempt login for cve-api@intelbras.com.br
+[LOGIN] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/transactions
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/charge_data
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[LOGIN] Attempt login for cve-api@intelbras.com.br
+[LOGIN] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/transactions
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/charge_data
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[LOGIN] Attempt login for cve-api@intelbras.com.br
+[LOGIN] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/transactions
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/charge_data
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=movE
+[PROXY] -> 400
+[LOGIN] Attempt login for cve-api@intelbras.com.br
+[LOGIN] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/transactions
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/charge_data
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[LOGIN] Attempt login for cve-api@intelbras.com.br
+[LOGIN] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/transactions
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/me/charge_data
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
+[PROXY] -> 200
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/ocppcheck/detect-stations?file=
+[PROXY] -> 404
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/ocppcheck/detect-stations?file=
+[PROXY] -> 404
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/ocppcheck/detect-stations?file=
+[PROXY] -> 404
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/ocppcheck/detect-stations?file=C%3A%5CUsers%5Can053116%5CDocuments%5C01%20-%20C%C3%B3digos%20python%5C36%20-%20Projeto%20CVE%5CAPIMOVE%5Clogs%5Cocpp.log
+[PROXY] -> 404
+[PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/ocppcheck/detect-stations?file=test.log
+[PROXY] -> 404

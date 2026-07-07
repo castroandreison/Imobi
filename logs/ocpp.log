@@ -1,0 +1,148 @@
+
+--- Backend iniciado em 2026-07-02 14:16:56 ---
+Traceback (most recent call last):
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\networks.py", line 966, in import_email_validator
+    import email_validator
+ModuleNotFoundError: No module named 'email_validator'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\uvicorn\__main__.py", line 4, in <module>
+    uvicorn.main()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\click\core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\click\core.py", line 1490, in main
+    rv = self.invoke(ctx)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\click\core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\click\core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\uvicorn\main.py", line 441, in main
+    run(
+    ~~~^
+        app,
+        ^^^^
+    ...<48 lines>...
+        reset_contextvars=reset_contextvars,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\uvicorn\main.py", line 609, in run
+    config.load_app()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\uvicorn\config.py", line 415, in load_app
+    return import_from_string(self.app)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "C:\Program Files\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\backend\app\main.py", line 9, in <module>
+    from app.controllers import auth_controller, station_controller, transaction_controller
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\backend\app\controllers\auth_controller.py", line 4, in <module>
+    from app.schemas.user import LoginRequest, TokenResponse, UserCreate, UserResponse, RefreshTokenRequest
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\backend\app\schemas\user.py", line 6, in <module>
+    class UserCreate(BaseModel):
+    ...<4 lines>...
+        role: UserRole = UserRole.CLIENT
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_model_construction.py", line 256, in __new__
+    complete_model_class(
+    ~~~~~~~~~~~~~~~~~~~~^
+        cls,
+        ^^^^
+    ...<3 lines>...
+        create_model_module=_create_model_module,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_model_construction.py", line 667, in complete_model_class
+    schema = gen_schema.generate_schema(cls)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 744, in generate_schema
+    schema = self._generate_schema_inner(obj)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 1038, in _generate_schema_inner
+    return self._model_schema(obj)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 868, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 1245, in _generate_md_field_schema
+    schema, metadata = self._common_field_schema(name, field_info, decorators)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 1299, in _common_field_schema
+    schema = self._apply_annotations(
+        source_type,
+        annotations + validators_from_decorators,
+    )
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 2252, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_schema_generation_shared.py", line 83, in __call__
+    schema = self._handler(source_type)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 2228, in inner_handler
+    schema = self._generate_schema_from_get_schema_method(obj, source_type)
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\_internal\_generate_schema.py", line 931, in _generate_schema_from_get_schema_method
+    schema = get_schema(
+        source, CallbackGetCoreSchemaHandler(self._generate_schema_inner, self, ref_mode=ref_mode)
+    )
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\networks.py", line 1006, in __get_pydantic_core_schema__
+    import_email_validator()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\an053116\Documents\01 - Códigos python\36 - Projeto CVE\Monitoramento-Mobility\venv\Lib\site-packages\pydantic\networks.py", line 968, in import_email_validator
+    raise ImportError("email-validator is not installed, run `pip install 'pydantic[email]'`") from e
+ImportError: email-validator is not installed, run `pip install 'pydantic[email]'`
+
+--- Backend iniciado em 2026-07-02 14:18:34 ---
+INFO:     Started server process [19448]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+INFO:audit:{"timestamp": "2026-07-02T17:18:42.962009", "method": "GET", "path": "/docs", "status_code": 200, "duration_ms": 3.64, "client_ip": "127.0.0.1"}
+INFO:     127.0.0.1:61522 - "GET /docs HTTP/1.1" 200 OK
+[INFO ] 02/07/2026 17:00:14.230 intelbras - [chargeBoxId=MOVE_LAB_INTELBRAS03, sessionId=1a248825-bd67-f292-2241-9e937eddc3ca] Received: Heartbeat
+[INFO ] 02/07/2026 17:00:14.238 intelbras - [chargeBoxId=MOVE_LAB_INTELBRAS03, sessionId=1a248825-bd67-f292-2241-9e937eddc3ca] Sending: Heartbeat Response
+[INFO ] 02/07/2026 17:01:14.244 intelbras - [chargeBoxId=MOVE_LAB_INTELBRAS03, sessionId=1a248825-bd67-f292-2241-9e937eddc3ca] Received: Heartbeat
+[INFO ] 02/07/2026 17:01:14.249 intelbras - [chargeBoxId=MOVE_LAB_INTELBRAS03, sessionId=1a248825-bd67-f292-2241-9e937eddc3ca] Sending: Heartbeat Response
+[INFO ] 02/07/2026 17:02:14.249 intelbras - [chargeBoxId=MOVE_LAB_INTELBRAS03, sessionId=1a248825-bd67-f292-2241-9e937eddc3ca] Received: StatusNotification - connectorId=1 status=Available
+[INFO ] 02/07/2026 17:03:14.254 intelbras - [chargeBoxId=MOVE_LAB_INTELBRAS01, sessionId=2b345678-cd90-f293-3342-0a9876bcd123] Received: Heartbeat
+[WARN ] 02/07/2026 17:04:14.269 intelbras - [chargeBoxId=JDBK4300012WS, sessionId=3c456789-de01-f394-4453-1b0987cde234] Conexão perdida, reconectando...
+[INFO ] 02/07/2026 17:05:14.273 intelbras - [chargeBoxId=JDBK4300012WS, sessionId=3c456789-de01-f394-4453-1b0987cde234] Conexão restabelecida
+[INFO ] 02/07/2026 17:06:14.278 intelbras - [chargeBoxId=INTELBRAS_JC_12012026, sessionId=4d567890-ef12-f495-5564-2c1098def345] Received: BootNotification - vendor=movE model=M1
+
+--- Backend iniciado em 2026-07-02 14:19:34 ---
+INFO:     Started server process [37500]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+
+--- Backend iniciado em 2026-07-02 14:20:43 ---
+INFO:     Started server process [28472]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+
+--- Backend iniciado em 2026-07-02 14:21:04 ---
+INFO:     Started server process [16856]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+INFO:audit:{"timestamp": "2026-07-02T17:21:19.089266", "method": "GET", "path": "/docs", "status_code": 200, "duration_ms": 0.54, "client_ip": "127.0.0.1"}
+INFO:     127.0.0.1:55618 - "GET /docs HTTP/1.1" 200 OK
+
+--- Backend iniciado em 2026-07-02 14:21:37 ---
+INFO:     Started server process [8204]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+INFO:audit:{"timestamp": "2026-07-02T17:21:47.663723", "method": "GET", "path": "/docs", "status_code": 200, "duration_ms": 0.42, "client_ip": "127.0.0.1"}
+INFO:     127.0.0.1:49703 - "GET /docs HTTP/1.1" 200 OK
