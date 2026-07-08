@@ -1,72 +1,75 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CVE | movE Monitor</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <title>CVE | iMobi Monitor</title>
+  <link rel="stylesheet" href="bootstrap.min.css" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <!-- ============ LOGIN ============ -->
-  <div id="login-screen" class="screen active">
+  <div id="login-screen" class="screen active align-items-center justify-content-center min-vh-100 p-4 position-relative">
     <div class="login-bg"></div>
-    <div class="login-card glass">
-      <div class="login-logo">
-        <span class="logo-neon">CVE</span>
-        <span class="logo-sub">movE</span>
+    <div class="login-card glass card position-relative z-1 w-100" style="max-width:400px">
+      <div class="card-body text-center p-4">
+        <div class="login-logo mb-2">
+          <span class="logo-neon display-4 fw-bolder">iMobi</span>
+          <span class="logo-sub text-uppercase text-secondary-emphasis" style="letter-spacing:6px">Mobilidade</span>
+        </div>
+        <p class="login-desc text-secondary-emphasis mb-4" style="font-size:14px">Plataforma de Monitoramento</p>
+        <form id="login-form" autocomplete="off">
+          <div class="mb-3 text-start">
+            <label class="form-label text-secondary-emphasis text-uppercase" style="font-size:12px;letter-spacing:1px">Email</label>
+            <input type="email" id="login-email" class="form-control" value="cve-api@intelbras.com.br" required />
+          </div>
+          <div class="mb-3 text-start">
+            <label class="form-label text-secondary-emphasis text-uppercase" style="font-size:12px;letter-spacing:1px">Senha</label>
+            <input type="password" id="login-password" class="form-control" value="cve-api" required />
+          </div>
+          <div id="login-error" class="error-msg text-danger" style="font-size:13px;min-height:20px"></div>
+          <button type="submit" id="login-btn" class="btn btn-neon w-100">
+            <span>CONECTAR</span>
+          </button>
+        </form>
       </div>
-      <p class="login-desc">Plataforma de Monitoramento</p>
-      <form id="login-form" autocomplete="off">
-        <div class="field">
-          <label>Email</label>
-          <input type="email" id="login-email" value="cve-api@intelbras.com.br" required />
-        </div>
-        <div class="field">
-          <label>Senha</label>
-          <input type="password" id="login-password" value="cve-api" required />
-        </div>
-        <div id="login-error" class="error-msg"></div>
-        <button type="submit" id="login-btn" class="btn-neon">
-          <span>CONECTAR</span>
-        </button>
-      </form>
     </div>
   </div>
 
   <!-- ============ DASHBOARD ============ -->
   <div id="dash-screen" class="screen">
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="glass">
-      <div class="sidebar-logo">
-        <span class="logo-neon small">CVE</span>
-        <span class="logo-sub small">movE</span>
+    <aside id="sidebar" class="glass card position-fixed" style="left:12px;top:12px;bottom:12px;width:220px;z-index:50;border-radius:16px">
+      <div class="sidebar-logo text-center py-2 pb-4 border-bottom border-secondary border-opacity-10 mb-3">
+        <span class="logo-neon small fs-5 fw-bolder">iMobi</span>
+        <span class="logo-sub small text-secondary-emphasis" style="font-size:10px;letter-spacing:3px">Mobilidade</span>
       </div>
-      <nav class="sidebar-nav">
-        <button class="nav-btn active" data-tab="overview">
+      <nav class="sidebar-nav d-flex flex-column gap-1 flex-grow-1">
+        <button class="nav-btn btn btn-ghost active" data-tab="overview">
           <span class="nav-icon">&#9632;</span> Visão Geral
         </button>
-        <button class="nav-btn" data-tab="stations">
+        <button class="nav-btn btn btn-ghost" data-tab="stations">
           <span class="nav-icon">&#9881;</span> Estações
         </button>
-        <button class="nav-btn" data-tab="transactions">
+        <button class="nav-btn btn btn-ghost" data-tab="transactions">
           <span class="nav-icon">&#8644;</span> Transações
         </button>
-        <button class="nav-btn" data-tab="logs">
+        <button class="nav-btn btn btn-ghost" data-tab="logs">
           <span class="nav-icon">&#9776;</span> Logs
         </button>
-        <button class="nav-btn" data-tab="monitor">
+        <button class="nav-btn btn btn-ghost" data-tab="monitor">
           <span class="nav-icon">&#9678;</span> Monitor
         </button>
-        <button class="nav-btn" data-tab="autocheck">
+        <button class="nav-btn btn btn-ghost" data-tab="autocheck">
           <span class="nav-icon">&#9888;</span> AutoCheck
         </button>
-        <button class="nav-btn" data-tab="ocppcheck">
+        <button class="nav-btn btn btn-ghost" data-tab="ocppcheck">
           <span class="nav-icon">&#9981;</span> Check OCPP 1.6
         </button>
       </nav>
-      <div class="sidebar-footer">
-        <span id="user-display" class="user-badge"></span>
-        <button id="logout-btn" class="btn-ghost">Sair</button>
+      <div class="sidebar-footer border-top border-secondary border-opacity-10 pt-3 d-flex flex-column gap-2">
+        <span id="user-display" class="user-badge text-secondary-emphasis border border-opacity-25 rounded text-center text-truncate" style="font-size:11px;border-color:var(--neon)"></span>
+        <button id="logout-btn" class="btn btn-ghost">Sair</button>
       </div>
     </aside>
 
@@ -74,27 +77,41 @@
     <main class="dash-content">
       <!-- OVERVIEW -->
       <section id="tab-overview" class="tab-content active">
-        <div id="dash-error" style="display:none;background:#ff335544;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:14px"></div>
+        <div id="dash-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
         <h2 class="section-title">Visão Geral</h2>
         <div class="cards-row" id="summary-cards"></div>
-        <div class="charts-row">
-          <div class="chart-box glass">
-            <h3>Consumo Mensal por Estação (kWh)</h3>
-            <canvas id="chart-consumption"></canvas>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="chart-box glass card h-100">
+              <div class="card-body">
+                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Consumo Mensal por Estação (kWh)</h3>
+                <canvas id="chart-consumption" style="width:100%;height:200px"></canvas>
+              </div>
+            </div>
           </div>
-          <div class="chart-box glass">
-            <h3>Status dos Conectores</h3>
-            <canvas id="chart-connectors"></canvas>
+          <div class="col-md-6">
+            <div class="chart-box glass card h-100">
+              <div class="card-body">
+                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Status dos Conectores</h3>
+                <canvas id="chart-connectors" style="width:100%;height:200px"></canvas>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="charts-row">
-          <div class="chart-box glass">
-            <h3>Revenue por Estação (R$)</h3>
-            <canvas id="chart-revenue"></canvas>
+          <div class="col-md-6">
+            <div class="chart-box glass card h-100">
+              <div class="card-body">
+                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Revenue por Estação (R$)</h3>
+                <canvas id="chart-revenue" style="width:100%;height:200px"></canvas>
+              </div>
+            </div>
           </div>
-          <div class="chart-box glass">
-            <h3>Uso (%)</h3>
-            <canvas id="chart-usage"></canvas>
+          <div class="col-md-6">
+            <div class="chart-box glass card h-100">
+              <div class="card-body">
+                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Uso (%)</h3>
+                <canvas id="chart-usage" style="width:100%;height:200px"></canvas>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -102,135 +119,141 @@
       <!-- STATIONS -->
       <section id="tab-stations" class="tab-content">
         <h2 class="section-title">Estações</h2>
-        <div class="toolbar">
-          <input type="text" id="station-search" placeholder="Buscar estação..." class="input-glass" />
+        <div class="d-flex gap-2 mb-3">
+          <input type="text" id="station-search" placeholder="Buscar estação..." class="form-control input-glass" style="max-width:300px" />
         </div>
-        <div class="table-wrap glass">
-          <table id="stations-table">
-            <thead><tr>
-              <th>Nome</th><th>Conta</th><th>UF</th><th>Cidade</th>
-              <th>Recargas</th><th>kWh</th><th>Heartbeat</th><th>Conectores</th><th></th>
-            </tr></thead>
-            <tbody></tbody>
-          </table>
+        <div class="table-wrap glass card p-0">
+          <div class="table-responsive">
+            <table id="stations-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px">
+              <thead><tr>
+                <th>Nome</th><th>Conta</th><th>UF</th><th>Cidade</th>
+                <th>Recargas</th><th>kWh</th><th>Heartbeat</th><th>Conectores</th><th></th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       <!-- TRANSACTIONS -->
       <section id="tab-transactions" class="tab-content">
         <h2 class="section-title">Transações</h2>
-        <div class="table-wrap glass">
-          <table id="transactions-table">
-            <thead><tr>
-              <th>ID</th><th>Estação</th><th>Conector</th><th>Energia (kWh)</th>
-              <th>Duração (min)</th><th>Início</th><th>Fim</th>
-            </tr></thead>
-            <tbody></tbody>
-          </table>
+        <div class="table-wrap glass card p-0">
+          <div class="table-responsive">
+            <table id="transactions-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px">
+              <thead><tr>
+                <th>ID</th><th>Estação</th><th>Conector</th><th>Energia (kWh)</th>
+                <th>Duração (min)</th><th>Início</th><th>Fim</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       <!-- LOGS -->
       <section id="tab-logs" class="tab-content">
         <h2 class="section-title">Logs do Sistema</h2>
-        <div class="toolbar log-toolbar">
-          <select id="log-source" class="input-glass" style="min-width:120px">
+        <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
+          <select id="log-source" class="form-select input-glass" style="min-width:120px;width:auto">
             <option value="local">Local (OCPP)</option>
             <option value="cloud">Cloud (Intelbras)</option>
           </select>
-          <input type="text" id="log-tenant" placeholder="Tenant" class="input-glass" value="Intelbras" style="display:none" />
-          <button id="log-refresh-btn" class="btn-neon small">CARREGAR LOGS</button>
-          <button id="log-download-btn" class="btn-neon small secondary">DOWNLOAD</button>
-          <label class="log-auto"><input type="checkbox" id="log-auto-refresh" /> Auto Refresh (30s)</label>
+          <input type="text" id="log-tenant" placeholder="Tenant" class="form-control input-glass" value="Intelbras" style="max-width:150px;display:none" />
+          <button id="log-refresh-btn" class="btn btn-neon small">CARREGAR LOGS</button>
+          <button id="log-download-btn" class="btn btn-neon small secondary">DOWNLOAD</button>
+          <label class="log-auto d-flex align-items-center gap-1 text-secondary-emphasis ms-auto" style="font-size:12px;cursor:pointer">
+            <input type="checkbox" id="log-auto-refresh" class="form-check-input" style="accent-color:var(--neon)" /> Auto Refresh (30s)
+          </label>
         </div>
-        <div class="toolbar log-toolbar" style="margin-top:8px">
-          <select id="log-station-filter" class="input-glass" style="min-width:200px">
+        <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
+          <select id="log-station-filter" class="form-select input-glass" style="min-width:200px;width:auto">
             <option value="">Todas as estações</option>
           </select>
-          <input type="text" id="log-search" placeholder="Buscar no log..." class="input-glass" style="flex:1" />
-          <span id="log-count" style="color:var(--text-dim);font-size:12px;white-space:nowrap">0 linhas</span>
+          <input type="text" id="log-search" placeholder="Buscar no log..." class="form-control input-glass flex-grow-1" />
+          <span id="log-count" class="text-secondary-emphasis" style="font-size:12px;white-space:nowrap">0 linhas</span>
         </div>
-        <div class="log-viewer glass" id="log-viewer">
-          <div class="log-placeholder">Clique em "CARREGAR LOGS" para buscar.</div>
+        <div class="log-viewer glass card" id="log-viewer">
+          <div class="log-placeholder text-secondary-emphasis fst-italic">Clique em "CARREGAR LOGS" para buscar.</div>
         </div>
       </section>
 
       <!-- CHECK OCPP 1.6 -->
       <section id="tab-ocppcheck" class="tab-content">
         <h2 class="section-title">Check OCPP 1.6</h2>
-        <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px">
+        <p class="text-secondary-emphasis mb-3" style="font-size:13px">
           Selecione ou fa&ccedil;a upload de um arquivo de log, detecte as esta&ccedil;&otilde;es, escolha uma e clique em <strong>SCAN</strong>.
         </p>
-        <div class="toolbar" style="flex-wrap:wrap;gap:8px">
-          <select id="oc-file-select" class="input-glass" style="min-width:300px;flex:1">
+        <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
+          <select id="oc-file-select" class="form-select input-glass flex-grow-1" style="min-width:300px">
             <option value="">Arquivos do servidor...</option>
           </select>
-          <label class="btn-neon small" style="cursor:pointer;border-style:dashed">
+          <label class="btn btn-neon small" style="cursor:pointer;border-style:dashed;margin:0">
             &#128193; Upload
             <input type="file" id="oc-file-upload" accept=".txt,.log" style="display:none">
           </label>
-          <button id="oc-detect-btn" class="btn-neon small" style="border-color:var(--info);color:var(--info)">DETECTAR ESTA&Ccedil;&Otilde;ES</button>
+          <button id="oc-detect-btn" class="btn btn-neon small" style="border-color:var(--info);color:var(--info)">DETECTAR ESTA&Ccedil;&Otilde;ES</button>
         </div>
-        <div id="oc-file-info" style="display:none;margin-top:8px;padding:8px 14px;background:var(--surface);border-radius:8px;font-size:13px;color:var(--text-dim)"></div>
-        <div class="toolbar" style="margin-top:12px">
-          <select id="oc-station-select" class="input-glass" style="min-width:200px" disabled>
+        <div id="oc-file-info" class="d-none mt-2 p-2 rounded text-secondary-emphasis" style="font-size:13px;background:var(--surface)"></div>
+        <div class="d-flex gap-2 align-items-center mt-3">
+          <select id="oc-station-select" class="form-select input-glass" style="min-width:200px;width:auto" disabled>
             <option value="">Detecte esta&ccedil;&otilde;es primeiro...</option>
           </select>
-          <button id="oc-scan-btn" class="btn-neon small" disabled>SCAN</button>
-          <button id="oc-test-all-btn" class="btn-neon small" style="border-color:var(--warning);color:var(--warning);display:none">TESTAR TODOS</button>
+          <button id="oc-scan-btn" class="btn btn-neon small" disabled>SCAN</button>
+          <button id="oc-test-all-btn" class="btn btn-neon small" style="border-color:var(--warning);color:var(--warning);display:none">TESTAR TODOS</button>
         </div>
-        <div id="oc-scan-result" style="display:none;margin-top:12px">
-          <div class="glass" style="padding:16px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-              <span style="font-size:13px;color:var(--text-dim)">
+        <div id="oc-scan-result" class="d-none mt-3">
+          <div class="glass card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="text-secondary-emphasis" style="font-size:13px">
                 <span id="oc-line-count">0</span> linhas &mdash;
                 <span id="oc-msg-count">0</span> mensagens OCPP encontradas
               </span>
             </div>
-            <div id="oc-action-buttons" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+            <div id="oc-action-buttons" class="d-flex flex-wrap gap-1"></div>
           </div>
         </div>
-        <div id="oc-progress" style="display:none;margin-top:12px;padding:12px;background:var(--surface);border-radius:8px;font-size:13px;color:var(--neon)"></div>
-        <div id="oc-error" style="display:none;background:#ff335544;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:14px"></div>
-        <div id="oc-results-area" style="margin-top:16px"></div>
-        <div id="oc-empty" style="display:block;color:var(--text-dim);font-style:italic;padding:40px;text-align:center">
+        <div id="oc-progress" class="d-none mt-3 p-3 rounded" style="font-size:13px;background:var(--surface);color:var(--neon)"></div>
+        <div id="oc-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
+        <div id="oc-results-area" class="mt-4"></div>
+        <div id="oc-empty" class="text-secondary-emphasis fst-italic text-center py-5">
           Selecione um arquivo de log e clique em DETECTAR ESTAÇÕES.
         </div>
 
         <!-- ========== COMMAND TESTER ========== -->
-        <hr style="border-color:var(--border);margin:32px 0">
+        <hr class="border border-opacity-25 my-4" style="border-color:var(--neon)">
         <h2 class="section-title" style="font-size:17px">Teste de Comandos OCPP 1.6</h2>
-        <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px">
+        <p class="text-secondary-emphasis mb-3" style="font-size:13px">
           Selecione uma esta&ccedil;&atilde;o abaixo e clique nos bot&otilde;es para testar cada comando OCPP 1.6 via API Intelbras.
           Resultado &eacute; comparado com o schema esperado.
         </p>
-        <div class="toolbar">
-          <select id="ct-station-select" class="input-glass" style="min-width:250px">
+        <div class="d-flex gap-2 align-items-center">
+          <select id="ct-station-select" class="form-select input-glass" style="min-width:250px;width:auto">
             <option value="">Carregando esta&ccedil;&otilde;es...</option>
           </select>
-          <button id="ct-load-btn" class="btn-neon small">CARREGAR COMANDOS</button>
-          <span id="ct-status" style="font-size:12px;color:var(--text-dim)"></span>
+          <button id="ct-load-btn" class="btn btn-neon small">CARREGAR COMANDOS</button>
+          <span id="ct-status" class="text-secondary-emphasis" style="font-size:12px"></span>
         </div>
-        <div id="ct-error" style="display:none;background:#ff335544;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:14px;margin-top:8px"></div>
-        <div id="ct-commands-area" style="display:none;margin-top:12px">
-          <div class="toolbar" style="margin-bottom:12px">
-            <span style="font-size:12px;color:var(--text-dim)"><span id="ct-command-count">0</span> comandos carregados</span>
-            <span style="font-size:11px;color:var(--text-dim);margin-left:12px">
-              <span class="dot-s2c" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4a90d9;margin-right:4px;vertical-align:middle"></span>S&rarr;C (API)
+        <div id="ct-error" class="d-none text-white p-3 rounded mb-3 mt-2" style="font-size:14px;background:#ff335544"></div>
+        <div id="ct-commands-area" class="d-none mt-3">
+          <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+            <span class="text-secondary-emphasis" style="font-size:12px"><span id="ct-command-count">0</span> comandos carregados</span>
+            <span class="text-secondary-emphasis" style="font-size:11px">
+              <span class="dot-s2c d-inline-block rounded-circle align-middle me-1" style="width:10px;height:10px;background:#4a90d9"></span>S&rarr;C (API)
             </span>
-            <span style="font-size:11px;color:var(--text-dim);margin-left:8px">
-              <span class="dot-c2s" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#888;margin-right:4px;vertical-align:middle"></span>C&rarr;S (Log)
+            <span class="text-secondary-emphasis" style="font-size:11px">
+              <span class="dot-c2s d-inline-block rounded-circle align-middle me-1" style="width:10px;height:10px;background:#888"></span>C&rarr;S (Log)
             </span>
-            <button id="ct-test-all-btn" class="btn-neon small" style="margin-left:auto;border-color:var(--warning);color:var(--warning)">TESTAR TODOS (S&rarr;C)</button>
+            <button id="ct-test-all-btn" class="btn btn-neon small ms-auto" style="border-color:var(--warning);color:var(--warning)">TESTAR TODOS (S&rarr;C)</button>
           </div>
-          <div id="ct-category-tabs" class="toolbar" style="margin-bottom:12px;gap:4px"></div>
-          <div id="ct-command-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px"></div>
+          <div id="ct-category-tabs" class="d-flex gap-1 flex-wrap mb-3"></div>
+          <div id="ct-command-grid" class="d-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px"></div>
         </div>
-        <div id="ct-progress" style="display:none;margin-top:12px;padding:12px;background:var(--surface);border-radius:8px;font-size:13px;color:var(--neon)"></div>
-        <div id="ct-result-panel" style="display:none;margin-top:16px">
+        <div id="ct-progress" class="d-none mt-3 p-3 rounded" style="font-size:13px;background:var(--surface);color:var(--neon)"></div>
+        <div id="ct-result-panel" class="d-none mt-4">
           <div id="ct-result-area"></div>
         </div>
-        <div id="ct-empty" style="display:block;color:var(--text-dim);font-style:italic;padding:24px;text-align:center;font-size:13px">
+        <div id="ct-empty" class="text-secondary-emphasis fst-italic text-center py-4" style="font-size:13px">
           Selecione uma esta&ccedil;&atilde;o e clique em "CARREGAR COMANDOS".
         </div>
       </section>
@@ -238,31 +261,31 @@
       <!-- AUTOCHECK -->
       <section id="tab-autocheck" class="tab-content">
         <h2 class="section-title">AutoCheck - Monitoramento em Tempo Real</h2>
-        <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px">
+        <p class="text-secondary-emphasis mb-3" style="font-size:13px">
           Selecione esta&ccedil;&atilde;o ou conta e clique em <strong>INICIAR</strong> para monitorar comandos OCPP em tempo real.
           Cada mensagem &eacute; validada contra o schema OCPP 1.6.
         </p>
-        <div class="toolbar" style="flex-wrap:wrap;gap:8px">
-          <select id="ac-station-select" class="input-glass" style="min-width:200px">
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <select id="ac-station-select" class="form-select input-glass" style="min-width:200px;width:auto">
             <option value="">Todas as esta&ccedil;&otilde;es</option>
           </select>
-          <select id="ac-account-select" class="input-glass" style="min-width:180px">
+          <select id="ac-account-select" class="form-select input-glass" style="min-width:180px;width:auto">
             <option value="">Todas as contas</option>
           </select>
-          <button id="ac-start-btn" class="btn-neon small" style="border-color:var(--neon);color:var(--neon)">INICIAR</button>
-          <button id="ac-stop-btn" class="btn-neon small secondary" style="display:none">PARAR</button>
-          <button id="ac-export-btn" class="btn-neon small" style="border-color:var(--info);color:var(--info);display:none">EXPORTAR RELATÓRIO</button>
-          <span id="ac-status" style="font-size:12px;color:var(--text-dim)">Parado</span>
+          <button id="ac-start-btn" class="btn btn-neon small" style="border-color:var(--neon);color:var(--neon)">INICIAR</button>
+          <button id="ac-stop-btn" class="btn btn-neon small secondary" style="display:none">PARAR</button>
+          <button id="ac-export-btn" class="btn btn-neon small" style="border-color:var(--info);color:var(--info);display:none">EXPORTAR RELATÓRIO</button>
+          <span id="ac-status" class="text-secondary-emphasis" style="font-size:12px">Parado</span>
         </div>
-        <div id="ac-error" style="display:none;background:#ff335544;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:14px"></div>
-        <div id="ac-results" style="display:none;margin-top:12px">
+        <div id="ac-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
+        <div id="ac-results" class="d-none mt-3">
           <div class="cards-row" id="ac-summary-cards"></div>
-          <div class="toolbar" style="margin-top:16px;justify-content:space-between">
-            <span style="font-size:13px;color:var(--text-dim)"><span id="ac-msg-count">0</span> mensagens processadas</span>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <span class="text-secondary-emphasis" style="font-size:13px"><span id="ac-msg-count">0</span> mensagens processadas</span>
             <span style="font-size:13px"><span style="color:var(--neon)" id="ac-pass-count">0</span> OK &nbsp; <span style="color:var(--danger)" id="ac-fail-count">0</span> Falha</span>
           </div>
-          <div class="table-wrap glass" style="margin-top:8px;max-height:400px;overflow-y:auto">
-            <table id="ac-msgs-table">
+          <div class="table-wrap glass card p-0 mt-2" style="max-height:400px;overflow-y:auto">
+            <table id="ac-msgs-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px">
               <thead><tr>
                 <th>#</th><th>Hora</th><th>Dire&ccedil;&atilde;o</th><th>A&ccedil;&atilde;o</th><th>Status</th><th>Erros</th><th>Payload</th>
               </tr></thead>
@@ -270,7 +293,7 @@
             </table>
           </div>
         </div>
-        <div id="ac-empty" style="display:block;color:var(--text-dim);font-style:italic;padding:40px;text-align:center">
+        <div id="ac-empty" class="text-secondary-emphasis fst-italic text-center py-5">
           Selecione esta&ccedil;&atilde;o ou conta e clique em INICIAR.
         </div>
       </section>
@@ -278,65 +301,75 @@
       <!-- MONITOR -->
       <section id="tab-monitor" class="tab-content">
         <h2 class="section-title">Monitor - Análise em Tempo Real</h2>
-        <div class="toolbar" style="margin-bottom:16px">
-          <select id="mon-tenant-select" class="input-glass" style="min-width:250px">
+        <div class="d-flex gap-2 align-items-center flex-wrap mb-4">
+          <select id="mon-tenant-select" class="form-select input-glass" style="min-width:250px;width:auto">
             <option value="Intelbras">Intelbras (Padrão)</option>
           </select>
-          <button id="mon-connect-btn" class="btn-neon small">CONECTAR WEBSOCKET</button>
-          <button id="mon-disconnect-btn" class="btn-neon small secondary" style="display:none" disabled>DESCONECTAR</button>
-          <button id="mon-refresh-btn" class="btn-neon small" style="display:none">CARREGAR LOGS</button>
-          <span id="mon-ws-status" class="ws-status offline">Desconectado</span>
-          <span id="mon-msg-count" style="font-size:12px;color:var(--text-dim);margin-left:12px">0 mensagens</span>
+          <button id="mon-connect-btn" class="btn btn-neon small">CONECTAR WEBSOCKET</button>
+          <button id="mon-disconnect-btn" class="btn btn-neon small secondary" style="display:none" disabled>DESCONECTAR</button>
+          <button id="mon-refresh-btn" class="btn btn-neon small" style="display:none">CARREGAR LOGS</button>
+          <span id="mon-ws-status" class="ws-status badge bg-danger">Desconectado</span>
+          <span id="mon-msg-count" class="text-secondary-emphasis" style="font-size:12px">0 mensagens</span>
         </div>
-        <div id="mon-error" style="display:none;background:#ff335544;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:14px"></div>
-        
+        <div id="mon-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
+
         <!-- Estatísticas de Resumo -->
         <div id="mon-summary-section">
-          <h3 style="font-size:15px;color:var(--neon);margin-bottom:12px">Estatísticas de Erros</h3>
+          <h3 class="fs-6 mb-3" style="color:var(--neon)">Estatísticas de Erros</h3>
           <div class="cards-row" id="mon-summary-cards"></div>
         </div>
 
-        <div class="charts-row" id="mon-charts-row">
-          <div class="chart-box glass">
-            <h3>Distribuição Horária de Erros</h3>
-            <canvas id="mon-hourly-chart" height="180"></canvas>
+        <div class="row g-3 mb-4" id="mon-charts-row">
+          <div class="col-md-6">
+            <div class="chart-box glass card h-100">
+              <div class="card-body">
+                <h3 class="card-title text-secondary-emphasis" style="font-size:13px">Distribuição Horária de Erros</h3>
+                <canvas id="mon-hourly-chart" height="180" style="width:100%"></canvas>
+              </div>
+            </div>
           </div>
-          <div class="chart-box glass">
-            <h3>Erros por Tipo</h3>
-            <canvas id="mon-type-chart" height="180"></canvas>
+          <div class="col-md-6">
+            <div class="chart-box glass card h-100">
+              <div class="card-body">
+                <h3 class="card-title text-secondary-emphasis" style="font-size:13px">Erros por Tipo</h3>
+                <canvas id="mon-type-chart" height="180" style="width:100%"></canvas>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Tabelas de Estações com Erros -->
-        <div class="table-wrap glass" id="mon-stations-section" style="margin-top:20px">
-          <h3 style="padding:16px 14px 8px;color:var(--neon)">Estações com Mais Erros</h3>
-          <table id="mon-stations-table"><thead><tr>
-            <th>Estação</th><th>Tipo</th><th>Erros</th><th>Transport</th><th>Device Not Reg</th><th>Último erro</th>
-          </tr></thead><tbody></tbody></table>
+        <div class="table-wrap glass card p-0 mt-4" id="mon-stations-section">
+          <h3 class="px-3 pt-3" style="color:var(--neon);font-size:15px">Estações com Mais Erros</h3>
+          <div class="table-responsive">
+            <table id="mon-stations-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px"><thead><tr>
+              <th>Estação</th><th>Tipo</th><th>Erros</th><th>Transport</th><th>Device Not Reg</th><th>Último erro</th>
+            </tr></thead><tbody></tbody></table>
+          </div>
         </div>
 
         <!-- Anomalias Detectadas -->
-        <div id="mon-anomalies-section" style="margin-top:20px">
-          <h3 style="font-size:15px;color:var(--warning);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <div id="mon-anomalies-section" class="mt-4">
+          <h3 class="fs-6 mb-3 d-flex align-items-center gap-2" style="color:var(--warning)">
             <span>&#9888;</span> Anomalias Detectadas
           </h3>
           <div id="mon-anomalies-list"></div>
         </div>
 
         <!-- Visualizador de Logs -->
-        <div id="mon-log-viewer" class="log-viewer glass" style="margin-top:20px;height:500px">
-          <div class="toolbar log-toolbar" style="padding:8px;margin-bottom:8px">
-            <select id="mon-log-station-filter" class="input-glass" style="min-width:200px">
+        <div id="mon-log-viewer" class="log-viewer glass card mt-4" style="height:500px">
+          <div class="d-flex gap-2 align-items-center p-2 pb-0 mb-2 flex-wrap">
+            <select id="mon-log-station-filter" class="form-select input-glass" style="min-width:200px;width:auto">
               <option value="">Todas as estações</option>
             </select>
-            <input type="text" id="mon-log-search" placeholder="Buscar no log..." class="input-glass" style="flex:1" />
-            <span id="mon-log-count" style="color:var(--text-dim);font-size:12px;white-space:nowrap">0 linhas</span>
+            <input type="text" id="mon-log-search" placeholder="Buscar no log..." class="form-control input-glass flex-grow-1" />
+            <span id="mon-log-count" class="text-secondary-emphasis" style="font-size:12px;white-space:nowrap">0 linhas</span>
           </div>
           <div id="mon-log-content" style="height:calc(100% - 40px);overflow-y:auto"></div>
-          <div id="mon-log-placeholder" class="log-placeholder">Conecte o WebSocket ou carregue logs para visualizar.</div>
+          <div id="mon-log-placeholder" class="log-placeholder text-secondary-emphasis fst-italic">Conecte o WebSocket ou carregue logs para visualizar.</div>
         </div>
 
-        <div id="mon-empty" style="display:block;color:var(--text-dim);font-style:italic;padding:40px;text-align:center">
+        <div id="mon-empty" class="text-secondary-emphasis fst-italic text-center py-5">
           Selecione o tenant e clique em "CONECTAR WEBSOCKET" para iniciar monitoramento.
         </div>
       </section>
@@ -344,9 +377,9 @@
   </div>
 
   <!-- ============ LOADING ============ -->
-  <div id="loading-overlay" class="hidden">
+  <div id="loading-overlay" class="hidden position-fixed top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-3" style="z-index:999;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)">
     <div class="spinner"></div>
-    <p>Carregando...</p>
+    <p style="color:var(--neon);letter-spacing:2px;font-size:14px">Carregando...</p>
   </div>
 
   <script src="app.js?v=4"></script>

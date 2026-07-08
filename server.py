@@ -939,6 +939,30 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
         target = f"{BASE_URL}{api_url}"
         method = api_info["method"]
 
+        # v1.2 operations API uses chargePointSelectList in body instead of {id} in URL
+        is_v12 = "/operations/v1.2/" in api_url
+        if is_v12:
+            body = dict(payload)
+            # Map OCPP schema field names to Intelbras API field names
+            field_map = {"startTime": "start", "stopTime": "stop"}
+            for old_key, new_key in field_map.items():
+                if old_key in body:
+                    body[new_key] = body.pop(old_key)
+            body["chargePointSelectList"] = [{
+                "chargeBoxId": station_id,
+                "chargeBoxDescription": "string",
+                "chargingRateUnit": "W",
+                "endpointAddress": "string",
+                "endpointAddressSet": True,
+                "hasPayment": False,
+                "ocppTransport": "JSON",
+                "soap": False,
+                "system": "string",
+                "tenantName": "string",
+                "voltage": 0,
+            }]
+            payload = body
+
         headers = {
             "Api-Key": API_KEY,
             "Platform": PLATFORM,
@@ -962,13 +986,12 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
             r = requests.request(method, target, headers=headers, json=payload, timeout=15)
             print(f"[OCPP TEST] -> {r.status_code}")
             api_status = r.status_code
-            if r.status_code < 500:
-                try:
-                    api_result = r.json()
-                except:
-                    api_result = r.text[:500]
-            else:
-                api_error = f"API error: HTTP {r.status_code}"
+            try:
+                api_result = r.json()
+            except:
+                api_result = r.text[:500]
+            if r.status_code >= 500:
+                api_error = f"API error: HTTP {r.status_code} — {api_result}"
         except requests.exceptions.Timeout:
             api_error = "Timeout na requisição para a API Intelbras"
         except Exception as e:
@@ -1147,25 +1170,25 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
 # Mapeamento dos comandos OCPP 1.6 para endpoints da API Intelbras
 OCPP_API_MAP = {
     # Server-to-Client (comandos que o servidor envia para a estação)
-    "Reset":                  {"api": "/api/v1/chargepoints/{id}/reset", "method": "POST", "direction": "S->C", "desc": "Reinicia a estação (Hard/Soft)"},
-    "ChangeAvailability":     {"api": "/api/v1/chargepoints/{id}/change_availability", "method": "POST", "direction": "S->C", "desc": "Altera disponibilidade do conector"},
-    "ChangeConfiguration":    {"api": "/api/v1/chargepoints/{id}/change_configuration", "method": "POST", "direction": "S->C", "desc": "Altera configuração da estação"},
-    "ClearCache":             {"api": "/api/v1/chargepoints/{id}/clear_cache", "method": "POST", "direction": "S->C", "desc": "Limpa cache da estação"},
-    "RemoteStartTransaction": {"api": "/api/v1/chargepoints/{id}/remote_start_transaction", "method": "POST", "direction": "S->C", "desc": "Inicia recarga remotamente"},
-    "RemoteStopTransaction":  {"api": "/api/v1/chargepoints/{id}/remote_stop_transaction", "method": "POST", "direction": "S->C", "desc": "Para recarga remotamente"},
-    "UnlockConnector":        {"api": "/api/v1/chargepoints/{id}/unlock_connector", "method": "POST", "direction": "S->C", "desc": "Destrava conector"},
-    "GetConfiguration":       {"api": "/api/v1/chargepoints/{id}/get_configuration", "method": "POST", "direction": "S->C", "desc": "Obtém configuração da estação"},
-    "GetCompositeSchedule":   {"api": "/api/v1/chargepoints/{id}/get_composite_schedule", "method": "POST", "direction": "S->C", "desc": "Obtém agendamento composto"},
-    "SetChargingProfile":     {"api": "/api/v1/chargepoints/{id}/set_charging_profile", "method": "POST", "direction": "S->C", "desc": "Define perfil de recarga"},
-    "ClearChargingProfile":   {"api": "/api/v1/chargepoints/{id}/clear_charging_profile", "method": "POST", "direction": "S->C", "desc": "Limpa perfil de recarga"},
-    "GetDiagnostics":         {"api": "/api/v1/chargepoints/{id}/get_diagnostics", "method": "POST", "direction": "S->C", "desc": "Solicita diagnóstico"},
-    "UpdateFirmware":         {"api": "/api/v1/chargepoints/{id}/update_firmware", "method": "POST", "direction": "S->C", "desc": "Atualiza firmware"},
-    "ReserveNow":             {"api": "/api/v1/chargepoints/{id}/reserve_now", "method": "POST", "direction": "S->C", "desc": "Reserva conector"},
-    "CancelReservation":      {"api": "/api/v1/chargepoints/{id}/cancel_reservation", "method": "POST", "direction": "S->C", "desc": "Cancela reserva"},
-    "SendLocalList":          {"api": "/api/v1/chargepoints/{id}/send_local_list", "method": "POST", "direction": "S->C", "desc": "Envia lista local de autorização"},
-    "GetLocalListVersion":    {"api": "/api/v1/chargepoints/{id}/get_local_list_version", "method": "POST", "direction": "S->C", "desc": "Obtém versão da lista local"},
-    "TriggerMessage":         {"api": "/api/v1/chargepoints/{id}/trigger_message", "method": "POST", "direction": "S->C", "desc": "Dispara mensagem específica"},
-    "DataTransfer":           {"api": "/api/v1/chargepoints/{id}/data_transfer", "method": "POST", "direction": "S->C", "desc": "Transferência de dados"},
+    "Reset":                  {"api": "/api/v1/operations/v1.2/reset", "method": "PUT", "direction": "S->C", "desc": "Reinicia a estação (Hard/Soft)"},
+    "ChangeAvailability":     {"api": "/api/v1/operations/v1.2/change_availability", "method": "PUT", "direction": "S->C", "desc": "Altera disponibilidade do conector"},
+    "ChangeConfiguration":    {"api": "/api/v1/operations/v1.2/change_configuration", "method": "PUT", "direction": "S->C", "desc": "Altera configuração da estação"},
+    "ClearCache":             {"api": "/api/v1/operations/v1.2/clear_cache", "method": "PUT", "direction": "S->C", "desc": "Limpa cache da estação"},
+    "RemoteStartTransaction": {"api": "/api/v1/operations/v1.2/remote_start_transaction", "method": "PUT", "direction": "S->C", "desc": "Inicia recarga remotamente"},
+    "RemoteStopTransaction":  {"api": "/api/v1/operations/v1.2/remote_stop_transaction", "method": "PUT", "direction": "S->C", "desc": "Para recarga remotamente"},
+    "UnlockConnector":        {"api": "/api/v1/operations/v1.2/unlock_connector", "method": "PUT", "direction": "S->C", "desc": "Destrava conector"},
+    "GetConfiguration":       {"api": "/api/v1/operations/v1.2/get_configuration", "method": "PUT", "direction": "S->C", "desc": "Obtém configuração da estação"},
+    "GetCompositeSchedule":   {"api": "/api/v1/operations/v1.2/get_composite_schedule", "method": "PUT", "direction": "S->C", "desc": "Obtém agendamento composto"},
+    "SetChargingProfile":     {"api": "/api/v1/operations/v1.2/set_charging_profile", "method": "PUT", "direction": "S->C", "desc": "Define perfil de recarga"},
+    "ClearChargingProfile":   {"api": "/api/v1/operations/v1.2/clear_charging_profile", "method": "PUT", "direction": "S->C", "desc": "Limpa perfil de recarga"},
+    "GetDiagnostics":         {"api": "/api/v1/operations/v1.2/get_diagnostics", "method": "PUT", "direction": "S->C", "desc": "Solicita diagnóstico"},
+    "UpdateFirmware":         {"api": "/api/v1/operations/v1.2/update_firmware", "method": "PUT", "direction": "S->C", "desc": "Atualiza firmware"},
+    "ReserveNow":             {"api": "/api/v1/operations/v1.2/reserve_now", "method": "PUT", "direction": "S->C", "desc": "Reserva conector"},
+    "CancelReservation":      {"api": "/api/v1/operations/v1.2/cancel_reservation", "method": "PUT", "direction": "S->C", "desc": "Cancela reserva"},
+    "SendLocalList":          {"api": "/api/v1/operations/v1.2/send_local_list", "method": "PUT", "direction": "S->C", "desc": "Envia lista local de autorização"},
+    "GetLocalListVersion":    {"api": "/api/v1/operations/v1.2/get_local_list_version", "method": "PUT", "direction": "S->C", "desc": "Obtém versão da lista local"},
+    "TriggerMessage":         {"api": "/api/v1/operations/v1.2/trigger_message", "method": "PUT", "direction": "S->C", "desc": "Dispara mensagem específica"},
+    "DataTransfer":           {"api": "/api/v1/operations/v1.2/data_transfer", "method": "PUT", "direction": "S->C", "desc": "Transferência de dados"},
 }
 
 OCPP_CATEGORIES = {
@@ -1208,6 +1231,8 @@ def _gen_value(field_schema):
         fmt = field_schema.get("format", "")
         if fmt == "date-time":
             return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+        if fmt == "uri":
+            return "/tmp/diag"
         return "string"
     elif t == "integer":
         return 1

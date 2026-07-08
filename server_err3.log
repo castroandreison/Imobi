@@ -1,0 +1,11 @@
+127.0.0.1 - - [07/Jul/2026 13:17:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:17:42] "GET /style.css?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:17:42] "GET /app.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:17:45] "POST /login-proxy HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:17:47] "GET /api/v1/chargepoints HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:17:48] "GET /api/v1/me/transactions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:17:51] "GET /api/v1/me/charge_data HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:18:00] "GET /api/v1/log?tenant=Intelbras HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:18:13] "GET /style.css?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:18:13] code 404, message File not found
+127.0.0.1 - - [07/Jul/2026 13:18:13] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -

@@ -227,11 +227,12 @@ function acStartMonitoring() {
   document.getElementById('ac-summary-cards').innerHTML = '';
 
   try {
-    acMonitorState.ws = new WebSocket(CONFIG.WS_URL);
+    acMonitorState.ws = new WebSocket(wsUrl());
     acMonitorState.ws.onopen = () => {
       acMonitorState.connected = true;
       statusEl.textContent = 'Conectado';
       appLog('AutoCheck: WebSocket conectado', 'info');
+      wsSendAuth(acMonitorState.ws);
     };
     acMonitorState.ws.onmessage = (e) => acProcessWSMessage(e.data);
     acMonitorState.ws.onerror = () => {
@@ -429,6 +430,25 @@ const CONFIG = {
   PLATFORM: 'API',
   WS_URL: 'wss://cs-test.intelbras-cve-pro.com.br/user/',
 };
+
+function wsUrl() {
+  return CONFIG.WS_URL;
+}
+
+function wsSendAuth(ws) {
+  if (!state.token) return;
+  try {
+    ws.send(JSON.stringify({
+      type: 'auth',
+      token: state.token,
+      tenant_uuid: state.tenant_uuid,
+      tenant_pk: state.tenant_pk,
+    }));
+    appLog('AutoCheck: auth enviado', 'info');
+  } catch (e) {
+    appLog(`AutoCheck: erro ao enviar auth: ${e.message}`, 'err');
+  }
+}
 
 // ===================== STATE =====================
 let state = {
@@ -887,7 +907,7 @@ function monConnectWebSocket() {
   btn.disabled = true; btn.textContent = 'CONECTANDO...';
 
   try {
-    state.monWS = new WebSocket(CONFIG.WS_URL);
+    state.monWS = new WebSocket(wsUrl());
     state.monWS.onopen = () => {
       state.monWSConnected = true;
       state.monMsgCount = 0;
@@ -898,6 +918,7 @@ function monConnectWebSocket() {
       disconnectBtn.style.display = 'inline-block';
       disconnectBtn.disabled = false;
       refreshBtn.style.display = 'inline-block';
+      wsSendAuth(state.monWS);
     };
     state.monWS.onmessage = (e) => {
       state.monMsgCount++;
@@ -1227,7 +1248,11 @@ function monPopulateTenantSelect() {
 async function ctLoadCommands() {
   const sel = document.getElementById('ct-station-select');
   const stationId = sel.value;
-  if (!stationId) return;
+  if (!stationId) {
+    document.getElementById('ct-error').textContent = 'Selecione uma estação primeiro.';
+    document.getElementById('ct-error').style.display = 'block';
+    return;
+  }
 
   const btn = document.getElementById('ct-load-btn');
   const status = document.getElementById('ct-status');
@@ -1831,13 +1856,14 @@ function connectWebSocket() {
   btn.disabled = true; btn.textContent = 'Conectando...';
 
   try {
-    state.ws = new WebSocket(CONFIG.WS_URL);
+    state.ws = new WebSocket(wsUrl());
     state.ws.onopen = () => {
       state.wsConnected = true;
       appLog('WebSocket conectado!', 'info');
       document.getElementById('ws-status').className = 'ws-status online';
       document.getElementById('ws-status').textContent = 'Conectado';
       btn.textContent = 'Conectado';
+      wsSendAuth(state.ws);
     };
     state.ws.onmessage = (e) => appLog(`WS: ${e.data.slice(0, 200)}`, 'info');
     state.ws.onerror = () => {
@@ -1962,12 +1988,16 @@ async function init() {
   document.getElementById('log-search').addEventListener('input', applyLogFilters);
 
   // AutoCheck
-  document.getElementById('ac-analyze-btn').addEventListener('click', acAnalyze);
-  document.getElementById('ac-file-select').addEventListener('change', () => {
-    document.getElementById('ac-results').style.display = 'none';
-    document.getElementById('ac-empty').style.display = 'block';
-  });
-  acLoadFiles();
+  const acAnalyzeBtn = document.getElementById('ac-analyze-btn');
+  if (acAnalyzeBtn) acAnalyzeBtn.addEventListener('click', acAnalyze);
+  const acFileSelect = document.getElementById('ac-file-select');
+  if (acFileSelect) {
+    acFileSelect.addEventListener('change', () => {
+      document.getElementById('ac-results').style.display = 'none';
+      document.getElementById('ac-empty').style.display = 'block';
+    });
+    acLoadFiles();
+  }
 
   // AutoCheck Monitor
   document.getElementById('ac-start-btn').addEventListener('click', acStartMonitoring);
@@ -2010,7 +2040,8 @@ async function init() {
   monPopulateStationFilter();
 
   // WebSocket
-  document.getElementById('ws-connect-btn').addEventListener('click', connectWebSocket);
+  const wsBtn = document.getElementById('ws-connect-btn');
+  if (wsBtn) wsBtn.addEventListener('click', connectWebSocket);
 
   // Check saved session
   const saved = localStorage.getItem('cve_session');

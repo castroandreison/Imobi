@@ -1,0 +1,12 @@
+127.0.0.1 - - [07/Jul/2026 13:19:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:29] "GET /style.css?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:29] "GET /app.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:29] "GET /api/v1/autocheck/files HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:38] "POST /login-proxy HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:39] "GET /api/v1/chargepoints HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:41] "GET /api/v1/me/transactions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:19:43] "GET /api/v1/me/charge_data HTTP/1.1" 200 -
+C:\Users\an053116\Documents\01 - Códigos python\37 - Imobi\server.py:1210: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+127.0.0.1 - - [07/Jul/2026 13:19:49] "GET /api/v1/ocppcheck/commands HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 13:24:59] "POST /api/v1/ocppcheck/command-test HTTP/1.1" 200 -
