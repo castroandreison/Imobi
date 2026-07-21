@@ -183,10 +183,11 @@
     <h1>iMobility · Relatório de Tarefas</h1>
     <div class="sub">Plataforma de Monitoramento OCPP 1.6</div>
     <div class="meta">
-      <span>&#128197; Julho 2026</span>
+      <span>&#128197; 22/06 a 21/07/2026 (1 mês)</span>
       <span>&#128736; v1.0.0</span>
       <span>&#128187; 4 arquivos (server.py · app.js · index.html · style.css)</span>
       <span>&#128214; 2 commits no git</span>
+      <span>&#9200; 44h/sem · intervalo 1:30</span>
     </div>
   </div>
 </div>
@@ -230,11 +231,41 @@
   </div>
 </div>
 
+<!-- ==================== TIMELINE ==================== -->
+<section>
+  <h2>&#128197; Linha do Tempo — 1 Mês de Desenvolvimento</h2>
+  <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px">
+    22/06/2026 (início) → 21/07/2026 (entrega) · 22 dias úteis · ~3,9h/dia dedicadas ao projeto
+  </p>
+  <div style="display:flex;gap:2px;margin:12px 0;flex-wrap:wrap">
+    <div style="flex:1;min-width:30px;text-align:center;font-size:9px;color:var(--text-muted)">
+      <div style="background:var(--neon-dim);border-radius:4px 0 0 4px;height:28px;margin-bottom:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--neon);font-weight:700">S1</div>
+      <span>22/06</span>
+    </div>
+    <div style="flex:1;min-width:30px;text-align:center;font-size:9px;color:var(--text-muted)">
+      <div style="background:var(--neon-dim);height:28px;margin-bottom:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--neon);font-weight:700">S2</div>
+      <span>29/06</span>
+    </div>
+    <div style="flex:1;min-width:30px;text-align:center;font-size:9px;color:var(--text-muted)">
+      <div style="background:var(--neon-dim);height:28px;margin-bottom:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--neon);font-weight:700">S3</div>
+      <span>06/07</span>
+    </div>
+    <div style="flex:1;min-width:30px;text-align:center;font-size:9px;color:var(--text-muted)">
+      <div style="background:var(--neon-dim);height:28px;margin-bottom:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--neon);font-weight:700">S4</div>
+      <span>13/07</span>
+    </div>
+    <div style="flex:1;min-width:30px;text-align:center;font-size:9px;color:var(--text-muted)">
+      <div style="background:var(--neon-dim);border-radius:0 4px 4px 0;height:28px;margin-bottom:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--neon);font-weight:700">S5</div>
+      <span>20/07</span>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== TASK LIST ==================== -->
 <section>
   <h2>&#128203; Lista de Tarefas Realizadas</h2>
   <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px">
-    Distribuição de 80 horas de desenvolvimento em 28 tarefas, com tempo individual de execução.
+    Distribuição de 80 horas de desenvolvimento em 28 tarefas, com prazo estimado por tarefa (22/06 a 21/07/2026 · ~3,9h/dia).
   </p>
 
   <table>
@@ -244,45 +275,47 @@
         <th>Tarefa</th>
         <th>Categoria</th>
         <th>Horas</th>
+        <th>Prazo</th>
         <th>Status</th>
         <th>Arquivos</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>1</td><td><strong>Servidor HTTP Proxy reverso</strong><br><span style="color:var(--text-dim);font-size:11px">ProxyHandler com roteamento para Intelbras CVE API</span></td><td>Backend</td><td>8h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>2</td><td><strong>Autenticação e gerenciamento de sessão</strong><br><span style="color:var(--text-dim);font-size:11px">Login proxy, set-session, token/tenant globais</span></td><td>Backend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>3</td><td><strong>Proxy de API genérico (GET/POST /api/*)</strong><br><span style="color:var(--text-dim);font-size:11px">Encaminhamento com headers de auth para API Intelbras</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>4</td><td><strong>Visão Geral - Dashboard</strong><br><span style="color:var(--text-dim);font-size:11px">Cards de resumo + 4 gráficos (consumo, conectores, receita, uso)</span></td><td>Frontend</td><td>6h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
-      <tr><td>5</td><td><strong>Motor de gráficos customizado (Canvas)</strong><br><span style="color:var(--text-dim);font-size:11px">drawBarChart, drawDoughnut com gradientes e sombras</span></td><td>Frontend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js</td></tr>
-      <tr><td>6</td><td><strong>Tabela de Estações</strong><br><span style="color:var(--text-dim);font-size:11px">Lista de chargepoints com busca, conectores, heartbeat</span></td><td>Frontend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
-      <tr><td>7</td><td><strong>Tabela de Transações</strong><br><span style="color:var(--text-dim);font-size:11px">Histórico de recargas com energia, duração, datas</span></td><td>Frontend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
-      <tr><td>8</td><td><strong>Visualizador de Logs</strong><br><span style="color:var(--text-dim);font-size:11px">Logs locais (OCPP) e cloud (Intelbras) com filtros</span></td><td>Fullstack</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
-      <tr><td>9</td><td><strong>Monitor em Tempo Real (WebSocket)</strong><br><span style="color:var(--text-dim);font-size:11px">Conexão WS, contagem de erros por tipo/estação, gráficos</span></td><td>Fullstack</td><td>5h</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js, index.html</td></tr>
-      <tr><td>10</td><td><strong>Anomalias e Clusters de Erro</strong><br><span style="color:var(--text-dim);font-size:11px">Detecção de picos, repetições, recomendações</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js</td></tr>
-      <tr><td>11</td><td><strong>AutoCheck - Monitoramento OCPP em tempo real</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de mensagens OCPP via WebSocket contra schemas</span></td><td>Fullstack</td><td>5h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
-      <tr><td>12</td><td><strong>AutoCheck - Análise de arquivos de log</strong><br><span style="color:var(--text-dim);font-size:11px">Upload e análise de logs com cards, tabelas, clusters</span></td><td>Backend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js</td></tr>
-      <tr><td>13</td><td><strong>Check OCPP 1.6 - Detecção de Estações</strong><br><span style="color:var(--text-dim);font-size:11px>Extração de chargeBoxId de arquivos de log</span></td><td>Backend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>14</td><td><strong>Check OCPP 1.6 - Scan de mensagens</strong><br><span style="color:var(--text-dim);font-size:11px">Parse de mensagens OCPP por estação com contagem de ações</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>15</td><td><strong>Check OCPP 1.6 - Validação JSON Schema</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de payloads contra schemas OCPP 1.6</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>16</td><td><strong>Check OCPP 1.6 - Teste de Comandos via API</strong><br><span style="color:var(--text-dim);font-size:11px">19 comandos OCPP mapeados para API Intelbras v1.2</span></td><td>Fullstack</td><td>5h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
-      <tr><td>17</td><td><strong>Visualizador de Schemas OCPP</strong><br><span style="color:var(--text-dim);font-size:11px">Listagem de schemas com campos, types, enums, exemplos</span></td><td>Backend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>18</td><td><strong>Gerador de Payloads de Exemplo</strong><br><span style="color:var(--text-dim);font-size:11px">_generate_sample_from_schema para dados de teste</span></td><td>Backend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>19</td><td><strong>Interface com Tema Escuro (Intelbras/CVE)</strong><br><span style="color:var(--text-dim);font-size:11px">CSS custom properties, glassmorphism, neon green accents</span></td><td>Frontend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>style.css</td></tr>
-      <tr><td>20</td><td><strong>Sidebar com navegação entre 7 abas</strong><br><span style="color:var(--text-dim);font-size:11px">Visão Geral, Estações, Transações, Logs, Monitor, AutoCheck, Check OCPP</span></td><td>Frontend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js, style.css</td></tr>
-      <tr><td>21</td><td><strong>Tela de Login com persistência</strong><br><span style="color:var(--text-dim);font-size:11px">Formulário, localStorage, restauração de sessão</span></td><td>Frontend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
-      <tr><td>22</td><td><strong>Estação Simulada OCPP 1.6</strong><br><span style="color:var(--text-dim);font-size:11px">Simulador de estação via WebSocket com envio de mensagens</span></td><td>Ferramenta</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>EstaçãoSimulada.py</td></tr>
-      <tr><td>23</td><td><strong>Logs de servidor OCPP local</strong><br><span style="color:var(--text-dim);font-size:11px">Leitura e armazenamento de logs em logs/ocpp.log</span></td><td>Backend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>24</td><td><strong>Download de logs da cloud</strong><br><span style="color:var(--text-dim);font-size:11px">Download de logs com filtro de datas</span></td><td>Frontend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js, index.html</td></tr>
-      <tr><td>25</td><td><strong>Layout responsivo (mobile)</strong><br><span style="color:var(--text-dim);font-size:11px">Sidebar adaptável, visualizador de logs responsivo</span></td><td>Frontend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>style.css</td></tr>
-      <tr><td>26</td><td><strong>Validação de payload avulso</strong><br><span style="color:var(--text-dim);font-size:11px">Endpoint /validate-payload para testar schemas</span></td><td>Backend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>27</td><td><strong>Teste de comandos via log</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de mensagens do log contra schemas</span></td><td>Backend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
-      <tr><td>28</td><td><strong>Documentação e relatório de avaliação</strong><br><span style="color:var(--text-dim);font-size:11px">Este relatório HTML com tarefas, horas, testes</span></td><td>Documentação</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>avaliacao.html</td></tr>
+      <tr><td>1</td><td><strong>Servidor HTTP Proxy reverso</strong><br><span style="color:var(--text-dim);font-size:11px">ProxyHandler com roteamento para Intelbras CVE API</span></td><td>Backend</td><td>8h</td><td>22/06 a 23/06</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>2</td><td><strong>Autenticação e gerenciamento de sessão</strong><br><span style="color:var(--text-dim);font-size:11px">Login proxy, set-session, token/tenant globais</span></td><td>Backend</td><td>4h</td><td>24/06</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>3</td><td><strong>Proxy de API genérico (GET/POST /api/*)</strong><br><span style="color:var(--text-dim);font-size:11px">Encaminhamento com headers de auth para API Intelbras</span></td><td>Backend</td><td>3h</td><td>25/06</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>4</td><td><strong>Visão Geral - Dashboard</strong><br><span style="color:var(--text-dim);font-size:11px">Cards de resumo + 4 gráficos (consumo, conectores, receita, uso)</span></td><td>Frontend</td><td>6h</td><td>25/06 a 29/06</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>5</td><td><strong>Motor de gráficos customizado (Canvas)</strong><br><span style="color:var(--text-dim);font-size:11px">drawBarChart, drawDoughnut com gradientes e sombras</span></td><td>Frontend</td><td>4h</td><td>29/06 a 30/06</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js</td></tr>
+      <tr><td>6</td><td><strong>Tabela de Estações</strong><br><span style="color:var(--text-dim);font-size:11px">Lista de chargepoints com busca, conectores, heartbeat</span></td><td>Frontend</td><td>3h</td><td>30/06</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>7</td><td><strong>Tabela de Transações</strong><br><span style="color:var(--text-dim);font-size:11px">Histórico de recargas com energia, duração, datas</span></td><td>Frontend</td><td>2h</td><td>01/07</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>8</td><td><strong>Visualizador de Logs</strong><br><span style="color:var(--text-dim);font-size:11px">Logs locais (OCPP) e cloud (Intelbras) com filtros</span></td><td>Fullstack</td><td>4h</td><td>01/07 a 02/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
+      <tr><td>9</td><td><strong>Monitor em Tempo Real (WebSocket)</strong><br><span style="color:var(--text-dim);font-size:11px">Conexão WS, contagem de erros por tipo/estação, gráficos</span></td><td>Fullstack</td><td>5h</td><td>02/07 a 03/07</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js, index.html</td></tr>
+      <tr><td>10</td><td><strong>Anomalias e Clusters de Erro</strong><br><span style="color:var(--text-dim);font-size:11px">Detecção de picos, repetições, recomendações</span></td><td>Backend</td><td>3h</td><td>03/07 a 06/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js</td></tr>
+      <tr><td>11</td><td><strong>AutoCheck - Monitoramento OCPP em tempo real</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de mensagens OCPP via WebSocket contra schemas</span></td><td>Fullstack</td><td>5h</td><td>06/07 a 07/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
+      <tr><td>12</td><td><strong>AutoCheck - Análise de arquivos de log</strong><br><span style="color:var(--text-dim);font-size:11px">Upload e análise de logs com cards, tabelas, clusters</span></td><td>Backend</td><td>4h</td><td>07/07 a 08/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js</td></tr>
+      <tr><td>13</td><td><strong>Check OCPP 1.6 - Detecção de Estações</strong><br><span style="color:var(--text-dim);font-size:11px">Extração de chargeBoxId de arquivos de log</span></td><td>Backend</td><td>2h</td><td>08/07 a 09/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>14</td><td><strong>Check OCPP 1.6 - Scan de mensagens</strong><br><span style="color:var(--text-dim);font-size:11px">Parse de mensagens OCPP por estação com contagem de ações</span></td><td>Backend</td><td>3h</td><td>09/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>15</td><td><strong>Check OCPP 1.6 - Validação JSON Schema</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de payloads contra schemas OCPP 1.6</span></td><td>Backend</td><td>3h</td><td>10/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>16</td><td><strong>Check OCPP 1.6 - Teste de Comandos via API</strong><br><span style="color:var(--text-dim);font-size:11px">19 comandos OCPP mapeados para API Intelbras v1.2</span></td><td>Fullstack</td><td>5h</td><td>10/07 a 13/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
+      <tr><td>17</td><td><strong>Visualizador de Schemas OCPP</strong><br><span style="color:var(--text-dim);font-size:11px">Listagem de schemas com campos, types, enums, exemplos</span></td><td>Backend</td><td>2h</td><td>14/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>18</td><td><strong>Gerador de Payloads de Exemplo</strong><br><span style="color:var(--text-dim);font-size:11px">_generate_sample_from_schema para dados de teste</span></td><td>Backend</td><td>2h</td><td>14/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>19</td><td><strong>Interface com Tema Escuro (Intelbras/CVE)</strong><br><span style="color:var(--text-dim);font-size:11px">CSS custom properties, glassmorphism, neon green accents</span></td><td>Frontend</td><td>4h</td><td>15/07</td><td><span class="badge badge-ok">Concluído</span></td><td>style.css</td></tr>
+      <tr><td>20</td><td><strong>Sidebar com navegação entre 7 abas</strong><br><span style="color:var(--text-dim);font-size:11px">Visão Geral, Estações, Transações, Logs, Monitor, AutoCheck, Check OCPP</span></td><td>Frontend</td><td>2h</td><td>16/07</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js, style.css</td></tr>
+      <tr><td>21</td><td><strong>Tela de Login com persistência</strong><br><span style="color:var(--text-dim);font-size:11px">Formulário, localStorage, restauração de sessão</span></td><td>Frontend</td><td>2h</td><td>16/07</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>22</td><td><strong>Estação Simulada OCPP 1.6</strong><br><span style="color:var(--text-dim);font-size:11px">Simulador de estação via WebSocket com envio de mensagens</span></td><td>Ferramenta</td><td>3h</td><td>17/07</td><td><span class="badge badge-ok">Concluído</span></td><td>EstaçãoSimulada.py</td></tr>
+      <tr><td>23</td><td><strong>Logs de servidor OCPP local</strong><br><span style="color:var(--text-dim);font-size:11px">Leitura e armazenamento de logs em logs/ocpp.log</span></td><td>Backend</td><td>1h</td><td>17/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>24</td><td><strong>Download de logs da cloud</strong><br><span style="color:var(--text-dim);font-size:11px">Download de logs com filtro de datas</span></td><td>Frontend</td><td>1h</td><td>20/07</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js, index.html</td></tr>
+      <tr><td>25</td><td><strong>Layout responsivo (mobile)</strong><br><span style="color:var(--text-dim);font-size:11px">Sidebar adaptável, visualizador de logs responsivo</span></td><td>Frontend</td><td>1h</td><td>20/07</td><td><span class="badge badge-ok">Concluído</span></td><td>style.css</td></tr>
+      <tr><td>26</td><td><strong>Validação de payload avulso</strong><br><span style="color:var(--text-dim);font-size:11px">Endpoint /validate-payload para testar schemas</span></td><td>Backend</td><td>1h</td><td>20/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>27</td><td><strong>Teste de comandos via log</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de mensagens do log contra schemas</span></td><td>Backend</td><td>1h</td><td>20/07</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>28</td><td><strong>Documentação e relatório de avaliação</strong><br><span style="color:var(--text-dim);font-size:11px">Este relatório HTML com tarefas, horas, testes</span></td><td>Documentação</td><td>2h</td><td>21/07</td><td><span class="badge badge-ok">Concluído</span></td><td>avaliacao.html</td></tr>
     </tbody>
     <tfoot>
       <tr style="border-top:2px solid var(--neon)">
         <td colspan="2"><strong>Total</strong></td>
         <td><strong>28 tarefas</strong></td>
         <td><strong style="color:var(--neon);font-size:18px">80h</strong></td>
+        <td><strong>22/06 a 21/07</strong></td>
         <td></td>
         <td></td>
       </tr>
@@ -454,7 +487,7 @@
 <!-- ==================== FOOTER ==================== -->
 <hr class="divider">
 <div style="text-align:center;padding:24px 0;color:var(--text-muted);font-size:13px">
-  <p>Relatório gerado em <strong>21/07/2026</strong></p>
+  <p>Relatório gerado em <strong>21/07/2026</strong> · Período: <strong>22/06 a 21/07/2026</strong> (1 mês)</p>
   <p>Projeto: <strong>iMobility — Plataforma de Monitoramento OCPP 1.6</strong> — Monitoramento de Estações de Recarga OCPP 1.6</p>
   <p style="margin-top:8px;font-size:11px">
     Para imprimir/PDF: Arquivo &rarr; Imprimir (Ctrl+P) ou Salvar como PDF
