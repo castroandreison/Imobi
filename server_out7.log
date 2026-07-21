@@ -1,6 +1,6 @@
-APIMOVE rodando em http://localhost:8000
+iMobility rodando em http://localhost:8000
 Proxy ativo: /api/* -> Intelbras API
-Logs locais: /api/v1/local/logs <- C:\Users\an053116\Documents\01 - Códigos python\37 - Imobi\logs\ocpp.log
+Logs locais: /api/v1/local/logs <- C:\Users\an053116\Documents\01 - Cï¿½digos python\37 - Imobi\logs\ocpp.log
 Pressione Ctrl+C para parar.
 [LOGIN] Attempt login for cve-api@intelbras.com.br
 [LOGIN] -> 200
@@ -86,7 +86,7 @@ Pressione Ctrl+C para parar.
 [PROXY] -> 200
 [PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/log?tenant=Intelbras
 [PROXY] -> 200
-[PROXY] Error: [WinError 10053] Uma conexão estabelecida foi anulada pelo software no computador host
+[PROXY] Error: [WinError 10053] Uma conexï¿½o estabelecida foi anulada pelo software no computador host
 [LOGIN] Attempt login for cve-api@intelbras.com.br
 [LOGIN] -> 200
 [PROXY] GET https://cs-test.intelbras-cve-pro.com.br/api/v1/chargepoints

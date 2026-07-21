@@ -1308,7 +1308,7 @@ if WITH_BACKEND:
         log_file.close()
 
 with ThreadedServer(("", PORT), ProxyHandler) as httpd:
-    print(f"APIMOVE rodando em http://localhost:{PORT}")
+    print(f"iMobility rodando em http://localhost:{PORT}")
     print("Proxy ativo: /api/* -> Intelbras API")
     print(f"Logs locais: /api/v1/local/logs <- {LOG_PATH}")
     print("Pressione Ctrl+C para parar.")
