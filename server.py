@@ -46,6 +46,10 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
+        if self.path == "/":
+            self.path = "/dashboard.html"
+        elif self.path == "/avaliacao.html":
+            self.path = "/index.html"
         if self.path == "/api/v1/local/logs":
             return self._local_logs()
         if self.path == "/api/v1/autocheck/files":

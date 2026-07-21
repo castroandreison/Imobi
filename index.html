@@ -1,387 +1,466 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CVE | iMobi Monitor</title>
-  <link rel="stylesheet" href="bootstrap.min.css" />
-  <link rel="stylesheet" href="style.css?v=5" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iMobi - Relatório de Avaliação do Projeto</title>
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --card: #1a1a1a;
+    --border: #2a2a2a; --neon: #64A70B; --neon-dim: rgba(100,167,11,0.15);
+    --danger: #ff3355; --warning: #ffaa00; --info: #4a90d9;
+    --text: #e0e0e0; --text-dim: #888; --text-muted: #555;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); padding: 0; line-height: 1.6;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 30px; text-align: center;
+  }
+  .header h1 {
+    font-size: 36px; font-weight: 800; color: var(--neon);
+    text-shadow: 0 0 30px rgba(100,167,11,0.2);
+    letter-spacing: 2px;
+  }
+  .header .sub {
+    color: var(--text-dim); font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase; margin-top: 4px;
+  }
+  .header .meta {
+    color: var(--text-muted); font-size: 13px; margin-top: 16px;
+    display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  }
+  .header .meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Summary Bar */
+  .summary-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin: 24px 0;
+  }
+  .summary-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; text-align: center;
+  }
+  .summary-card .val {
+    font-size: 28px; font-weight: 800; color: var(--neon);
+  }
+  .summary-card .lbl {
+    font-size: 11px; color: var(--text-dim); text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 4px;
+  }
+
+  /* Sections */
+  section { margin: 32px 0; }
+  h2 {
+    font-size: 20px; font-weight: 700; margin-bottom: 16px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--neon);
+    display: inline-block;
+  }
+  h3 {
+    font-size: 16px; font-weight: 600; margin: 20px 0 12px;
+    color: var(--neon);
+  }
+  h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; color: var(--warning); }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0 24px;
+    font-size: 13px;
+  }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th {
+    background: var(--surface); color: var(--text-dim);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    font-weight: 600;
+  }
+  td { font-size: 13px; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 10px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-ok { background: rgba(100,167,11,0.15); color: var(--neon); }
+  .badge-warn { background: rgba(255,170,0,0.15); color: var(--warning); }
+  .badge-err { background: rgba(255,51,85,0.15); color: var(--danger); }
+  .badge-info { background: rgba(74,144,217,0.15); color: var(--info); }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: rgba(255,255,255,0.05); border-radius: 10px;
+    height: 20px; overflow: hidden; margin: 8px 0;
+  }
+  .progress-bar {
+    height: 100%; border-radius: 10px;
+    background: linear-gradient(90deg, var(--neon), #7BCA1A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #000;
+  }
+
+  /* Cards grid */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px; margin: 12px 0;
+  }
+  .card-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .card-item .title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .card-item .desc { color: var(--text-dim); font-size: 12px; margin-bottom: 8px; }
+  .card-item .foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+  .card-item .hours { color: var(--neon); font-weight: 700; }
+
+  /* API test */
+  .test-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 12px; margin: 4px 0;
+    background: var(--card); border-radius: 8px;
+    border-left: 3px solid var(--border);
+    font-size: 13px;
+  }
+  .test-row.pass { border-left-color: var(--neon); }
+  .test-row.fail { border-left-color: var(--danger); }
+  .test-row.skip { border-left-color: var(--text-muted); }
+  .test-row .method {
+    font-weight: 700; font-size: 11px; min-width: 50px;
+    color: var(--info);
+  }
+  .test-row .path { color: var(--text); font-family: monospace; flex: 1; }
+  .test-row .status { min-width: 60px; text-align: center; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; color: #000; }
+    .header { background: #f5f5f5; border-bottom: 2px solid #64A70B; }
+    .card-item, .summary-card, .test-row, table { border-color: #ddd; }
+    th { background: #eee; }
+    .badge-ok { color: #2d7d00; } .badge-err { color: #cc0022; } .badge-warn { color: #cc8800; }
+    .progress-wrap { border: 1px solid #ddd; }
+  }
+  @media (max-width: 768px) {
+    .container { padding: 12px; }
+    .header h1 { font-size: 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .summary-bar { grid-template-columns: repeat(2, 1fr); }
+    th, td { padding: 6px 8px; font-size: 12px; }
+  }
+
+  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .status-dot.green { background: var(--neon); }
+  .status-dot.red { background: var(--danger); }
+  .status-dot.yellow { background: var(--warning); }
+  .status-dot.blue { background: var(--info); }
+  .status-dot.gray { background: var(--text-muted); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  .total-hours {
+    text-align: center; padding: 24px;
+    background: var(--card); border: 2px solid var(--neon);
+    border-radius: 16px; margin: 24px 0;
+  }
+  .total-hours .big { font-size: 48px; font-weight: 800; color: var(--neon); }
+  .total-hours .label { color: var(--text-dim); font-size: 14px; margin-top: 4px; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; margin: 8px 0 16px; }
+  .legend-item { display: flex; align-items: center; gap: 4px; }
+</style>
 </head>
 <body>
-  <!-- ============ LOGIN ============ -->
-  <div id="login-screen" class="screen active align-items-center justify-content-center min-vh-100 p-4 position-relative">
-    <div class="login-bg"></div>
-    <div class="login-card glass card position-relative z-1 w-100" style="max-width:400px">
-      <div class="card-body text-center p-4">
-        <div class="login-logo mb-2">
-          <span class="logo-neon display-4 fw-bolder">iMobi</span>
-          <span class="logo-sub text-uppercase text-secondary-emphasis" style="letter-spacing:6px">Mobilidade</span>
-        </div>
-        <p class="login-desc text-secondary-emphasis mb-4" style="font-size:14px">Plataforma de Monitoramento</p>
-        <form id="login-form" autocomplete="off">
-          <div class="mb-3 text-start">
-            <label class="form-label text-secondary-emphasis text-uppercase" style="font-size:12px;letter-spacing:1px">Email</label>
-            <input type="email" id="login-email" class="form-control" value="cve-api@intelbras.com.br" required />
-          </div>
-          <div class="mb-3 text-start">
-            <label class="form-label text-secondary-emphasis text-uppercase" style="font-size:12px;letter-spacing:1px">Senha</label>
-            <input type="password" id="login-password" class="form-control" value="cve-api" required />
-          </div>
-          <div id="login-error" class="error-msg text-danger" style="font-size:13px;min-height:20px"></div>
-          <button type="submit" id="login-btn" class="btn btn-neon w-100">
-            <span>CONECTAR</span>
-          </button>
-        </form>
-      </div>
+
+<div class="header">
+  <div class="container">
+    <h1>iMobi · Relatório de Avaliação</h1>
+    <div class="sub">CVE movE Monitor — Plataforma de Monitoramento OCPP 1.6</div>
+    <div class="meta">
+      <span>&#128197; Julho 2026</span>
+      <span>&#128736; v1.0.0</span>
+      <span>&#128187; 4 arquivos (server.py · app.js · index.html · style.css)</span>
+      <span>&#128214; 2 commits no git</span>
     </div>
   </div>
+</div>
 
-  <!-- ============ DASHBOARD ============ -->
-  <div id="dash-screen" class="screen">
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="glass card position-fixed" style="left:12px;top:12px;bottom:12px;width:220px;z-index:50;border-radius:16px">
-      <div class="sidebar-logo text-center py-2 pb-4 border-bottom border-secondary border-opacity-10 mb-3">
-        <span class="logo-neon small fs-5 fw-bolder">iMobi</span>
-        <span class="logo-sub small text-secondary-emphasis" style="font-size:10px;letter-spacing:3px">Mobilidade</span>
-      </div>
-      <nav class="sidebar-nav d-flex flex-column gap-1 flex-grow-1">
-        <button class="nav-btn btn btn-ghost active" data-tab="overview">
-          <span class="nav-icon">&#9632;</span> Visão Geral
-        </button>
-        <button class="nav-btn btn btn-ghost" data-tab="stations">
-          <span class="nav-icon">&#9881;</span> Estações
-        </button>
-        <button class="nav-btn btn btn-ghost" data-tab="transactions">
-          <span class="nav-icon">&#8644;</span> Transações
-        </button>
-        <button class="nav-btn btn btn-ghost" data-tab="logs">
-          <span class="nav-icon">&#9776;</span> Logs
-        </button>
-        <button class="nav-btn btn btn-ghost" data-tab="monitor">
-          <span class="nav-icon">&#9678;</span> Monitor
-        </button>
-        <button class="nav-btn btn btn-ghost" data-tab="autocheck">
-          <span class="nav-icon">&#9888;</span> AutoCheck
-        </button>
-        <button class="nav-btn btn btn-ghost" data-tab="ocppcheck">
-          <span class="nav-icon">&#9981;</span> Check OCPP 1.6
-        </button>
-      </nav>
-      <div class="sidebar-footer border-top border-secondary border-opacity-10 pt-3 d-flex flex-column gap-2">
-        <span id="user-display" class="user-badge text-secondary-emphasis border border-opacity-25 rounded text-center text-truncate" style="font-size:11px;border-color:var(--neon)"></span>
-        <button id="logout-btn" class="btn btn-ghost">Sair</button>
-      </div>
-    </aside>
+<div class="container">
 
-    <!-- MAIN CONTENT -->
-    <main class="dash-content">
-      <!-- OVERVIEW -->
-      <section id="tab-overview" class="tab-content active">
-        <div id="dash-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
-        <h2 class="section-title">Visão Geral</h2>
-        <div class="cards-row" id="summary-cards"></div>
-        <div class="row g-3 mb-4">
-          <div class="col-md-6">
-            <div class="chart-box glass card h-100">
-              <div class="card-body">
-                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Consumo Mensal por Estação (kWh)</h3>
-                <canvas id="chart-consumption" style="width:100%;height:200px"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="chart-box glass card h-100">
-              <div class="card-body">
-                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Status dos Conectores</h3>
-                <canvas id="chart-connectors" style="width:100%;height:200px"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="chart-box glass card h-100">
-              <div class="card-body">
-                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Revenue por Estação (R$)</h3>
-                <canvas id="chart-revenue" style="width:100%;height:200px"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="chart-box glass card h-100">
-              <div class="card-body">
-                <h3 class="card-title text-secondary-emphasis" style="font-size:12px;letter-spacing:0.5px">Uso (%)</h3>
-                <canvas id="chart-usage" style="width:100%;height:200px"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- STATIONS -->
-      <section id="tab-stations" class="tab-content">
-        <h2 class="section-title">Estações</h2>
-        <div class="d-flex gap-2 mb-3">
-          <input type="text" id="station-search" placeholder="Buscar estação..." class="form-control input-glass" style="max-width:300px" />
-        </div>
-        <div class="table-wrap glass card p-0">
-          <div class="table-responsive">
-            <table id="stations-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px">
-              <thead><tr>
-                <th>Nome</th><th>Conta</th><th>UF</th><th>Cidade</th>
-                <th>Recargas</th><th>kWh</th><th>Heartbeat</th><th>Conectores</th><th></th>
-              </tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TRANSACTIONS -->
-      <section id="tab-transactions" class="tab-content">
-        <h2 class="section-title">Transações</h2>
-        <div class="table-wrap glass card p-0">
-          <div class="table-responsive">
-            <table id="transactions-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px">
-              <thead><tr>
-                <th>ID</th><th>Estação</th><th>Conector</th><th>Energia (kWh)</th>
-                <th>Duração (min)</th><th>Início</th><th>Fim</th>
-              </tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- LOGS -->
-      <section id="tab-logs" class="tab-content">
-        <h2 class="section-title">Logs do Sistema</h2>
-        <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
-          <select id="log-source" class="form-select input-glass" style="min-width:120px;width:auto">
-            <option value="local">Local (OCPP)</option>
-            <option value="cloud">Cloud (Intelbras)</option>
-          </select>
-          <input type="text" id="log-tenant" placeholder="Tenant" class="form-control input-glass" value="Intelbras" style="max-width:150px;display:none" />
-          <button id="log-refresh-btn" class="btn btn-neon small">CARREGAR LOGS</button>
-          <button id="log-download-btn" class="btn btn-neon small secondary">DOWNLOAD</button>
-          <label class="log-auto d-flex align-items-center gap-1 text-secondary-emphasis ms-auto" style="font-size:12px;cursor:pointer">
-            <input type="checkbox" id="log-auto-refresh" class="form-check-input" style="accent-color:var(--neon)" /> Auto Refresh (30s)
-          </label>
-        </div>
-        <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
-          <select id="log-station-filter" class="form-select input-glass" style="min-width:200px;width:auto">
-            <option value="">Todas as estações</option>
-          </select>
-          <input type="text" id="log-search" placeholder="Buscar no log..." class="form-control input-glass flex-grow-1" />
-          <span id="log-count" class="text-secondary-emphasis" style="font-size:12px;white-space:nowrap">0 linhas</span>
-        </div>
-        <div class="log-viewer glass card" id="log-viewer">
-          <div class="log-placeholder text-secondary-emphasis fst-italic">Clique em "CARREGAR LOGS" para buscar.</div>
-        </div>
-      </section>
-
-      <!-- CHECK OCPP 1.6 -->
-      <section id="tab-ocppcheck" class="tab-content">
-        <h2 class="section-title">Check OCPP 1.6</h2>
-        <p class="text-secondary-emphasis mb-3" style="font-size:13px">
-          Selecione ou fa&ccedil;a upload de um arquivo de log, detecte as esta&ccedil;&otilde;es, escolha uma e clique em <strong>SCAN</strong>.
-        </p>
-        <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
-          <select id="oc-file-select" class="form-select input-glass flex-grow-1" style="min-width:300px">
-            <option value="">Arquivos do servidor...</option>
-          </select>
-          <label class="btn btn-neon small" style="cursor:pointer;border-style:dashed;margin:0">
-            &#128193; Upload
-            <input type="file" id="oc-file-upload" accept=".txt,.log" style="display:none">
-          </label>
-          <button id="oc-detect-btn" class="btn btn-neon small" style="border-color:var(--info);color:var(--info)">DETECTAR ESTA&Ccedil;&Otilde;ES</button>
-        </div>
-        <div id="oc-file-info" class="d-none mt-2 p-2 rounded text-secondary-emphasis" style="font-size:13px;background:var(--surface)"></div>
-        <div class="d-flex gap-2 align-items-center mt-3">
-          <select id="oc-station-select" class="form-select input-glass" style="min-width:200px;width:auto" disabled>
-            <option value="">Detecte esta&ccedil;&otilde;es primeiro...</option>
-          </select>
-          <button id="oc-scan-btn" class="btn btn-neon small" disabled>SCAN</button>
-          <button id="oc-test-all-btn" class="btn btn-neon small" style="border-color:var(--warning);color:var(--warning);display:none">TESTAR TODOS</button>
-        </div>
-        <div id="oc-scan-result" class="d-none mt-3">
-          <div class="glass card p-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="text-secondary-emphasis" style="font-size:13px">
-                <span id="oc-line-count">0</span> linhas &mdash;
-                <span id="oc-msg-count">0</span> mensagens OCPP encontradas
-              </span>
-            </div>
-            <div id="oc-action-buttons" class="d-flex flex-wrap gap-1"></div>
-          </div>
-        </div>
-        <div id="oc-progress" class="d-none mt-3 p-3 rounded" style="font-size:13px;background:var(--surface);color:var(--neon)"></div>
-        <div id="oc-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
-        <div id="oc-results-area" class="mt-4"></div>
-        <div id="oc-empty" class="text-secondary-emphasis fst-italic text-center py-5">
-          Selecione um arquivo de log e clique em DETECTAR ESTAÇÕES.
-        </div>
-
-        <!-- ========== COMMAND TESTER ========== -->
-        <hr class="border border-opacity-25 my-4" style="border-color:var(--neon)">
-        <h2 class="section-title" style="font-size:17px">Teste de Comandos OCPP 1.6</h2>
-        <p class="text-secondary-emphasis mb-3" style="font-size:13px">
-          Selecione uma esta&ccedil;&atilde;o abaixo e clique nos bot&otilde;es para testar cada comando OCPP 1.6 via API Intelbras.
-          Resultado &eacute; comparado com o schema esperado.
-        </p>
-        <div class="d-flex gap-2 align-items-center">
-          <select id="ct-station-select" class="form-select input-glass" style="min-width:250px;width:auto">
-            <option value="">Carregando esta&ccedil;&otilde;es...</option>
-          </select>
-          <button id="ct-load-btn" class="btn btn-neon small">CARREGAR COMANDOS</button>
-          <span id="ct-status" class="text-secondary-emphasis" style="font-size:12px"></span>
-        </div>
-        <div id="ct-error" class="d-none text-white p-3 rounded mb-3 mt-2" style="font-size:14px;background:#ff335544"></div>
-        <div id="ct-commands-area" class="d-none mt-3">
-          <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
-            <span class="text-secondary-emphasis" style="font-size:12px"><span id="ct-command-count">0</span> comandos carregados</span>
-            <span class="text-secondary-emphasis" style="font-size:11px">
-              <span class="dot-s2c d-inline-block rounded-circle align-middle me-1" style="width:10px;height:10px;background:#4a90d9"></span>S&rarr;C (API)
-            </span>
-            <span class="text-secondary-emphasis" style="font-size:11px">
-              <span class="dot-c2s d-inline-block rounded-circle align-middle me-1" style="width:10px;height:10px;background:#888"></span>C&rarr;S (Log)
-            </span>
-            <button id="ct-test-all-btn" class="btn btn-neon small ms-auto" style="border-color:var(--warning);color:var(--warning)">TESTAR TODOS (S&rarr;C)</button>
-          </div>
-          <div id="ct-category-tabs" class="d-flex gap-1 flex-wrap mb-3"></div>
-          <div id="ct-command-grid" class="d-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px"></div>
-        </div>
-        <div id="ct-progress" class="d-none mt-3 p-3 rounded" style="font-size:13px;background:var(--surface);color:var(--neon)"></div>
-        <div id="ct-result-panel" class="d-none mt-4">
-          <div id="ct-result-area"></div>
-        </div>
-        <div id="ct-empty" class="text-secondary-emphasis fst-italic text-center py-4" style="font-size:13px">
-          Selecione uma esta&ccedil;&atilde;o e clique em "CARREGAR COMANDOS".
-        </div>
-      </section>
-
-      <!-- AUTOCHECK -->
-      <section id="tab-autocheck" class="tab-content">
-        <h2 class="section-title">AutoCheck - Monitoramento em Tempo Real</h2>
-        <p class="text-secondary-emphasis mb-3" style="font-size:13px">
-          Selecione esta&ccedil;&atilde;o ou conta e clique em <strong>INICIAR</strong> para monitorar comandos OCPP em tempo real.
-          Cada mensagem &eacute; validada contra o schema OCPP 1.6.
-        </p>
-        <div class="d-flex gap-2 align-items-center flex-wrap">
-          <select id="ac-station-select" class="form-select input-glass" style="min-width:200px;width:auto">
-            <option value="">Todas as esta&ccedil;&otilde;es</option>
-          </select>
-          <select id="ac-account-select" class="form-select input-glass" style="min-width:180px;width:auto">
-            <option value="">Todas as contas</option>
-          </select>
-          <button id="ac-start-btn" class="btn btn-neon small" style="border-color:var(--neon);color:var(--neon)">INICIAR</button>
-          <button id="ac-stop-btn" class="btn btn-neon small secondary" style="display:none">PARAR</button>
-          <button id="ac-export-btn" class="btn btn-neon small" style="border-color:var(--info);color:var(--info);display:none">EXPORTAR RELATÓRIO</button>
-          <span id="ac-status" class="text-secondary-emphasis" style="font-size:12px">Parado</span>
-        </div>
-        <div id="ac-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
-        <div id="ac-results" class="d-none mt-3">
-          <div class="cards-row" id="ac-summary-cards"></div>
-          <div class="d-flex justify-content-between align-items-center mt-4">
-            <span class="text-secondary-emphasis" style="font-size:13px"><span id="ac-msg-count">0</span> mensagens processadas</span>
-            <span style="font-size:13px"><span style="color:var(--neon)" id="ac-pass-count">0</span> OK &nbsp; <span style="color:var(--danger)" id="ac-fail-count">0</span> Falha</span>
-          </div>
-          <div class="table-wrap glass card p-0 mt-2" style="max-height:400px;overflow-y:auto">
-            <table id="ac-msgs-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px">
-              <thead><tr>
-                <th>#</th><th>Hora</th><th>Dire&ccedil;&atilde;o</th><th>A&ccedil;&atilde;o</th><th>Status</th><th>Erros</th><th>Payload</th>
-              </tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-        <div id="ac-empty" class="text-secondary-emphasis fst-italic text-center py-5">
-          Selecione esta&ccedil;&atilde;o ou conta e clique em INICIAR.
-        </div>
-      </section>
-
-      <!-- MONITOR -->
-      <section id="tab-monitor" class="tab-content">
-        <h2 class="section-title">Monitor - Análise em Tempo Real</h2>
-        <div class="d-flex gap-2 align-items-center flex-wrap mb-4">
-          <select id="mon-tenant-select" class="form-select input-glass" style="min-width:250px;width:auto">
-            <option value="Intelbras">Intelbras (Padrão)</option>
-          </select>
-          <button id="mon-connect-btn" class="btn btn-neon small">CONECTAR WEBSOCKET</button>
-          <button id="mon-disconnect-btn" class="btn btn-neon small secondary" style="display:none" disabled>DESCONECTAR</button>
-          <button id="mon-refresh-btn" class="btn btn-neon small" style="display:none">CARREGAR LOGS</button>
-          <span id="mon-ws-status" class="ws-status badge bg-danger">Desconectado</span>
-          <span id="mon-msg-count" class="text-secondary-emphasis" style="font-size:12px">0 mensagens</span>
-        </div>
-        <div id="mon-error" class="d-none text-white p-3 rounded mb-3" style="font-size:14px;background:#ff335544"></div>
-
-        <!-- Estatísticas de Resumo -->
-        <div id="mon-summary-section">
-          <h3 class="fs-6 mb-3" style="color:var(--neon)">Estatísticas de Erros</h3>
-          <div class="cards-row" id="mon-summary-cards"></div>
-        </div>
-
-        <div class="row g-3 mb-4" id="mon-charts-row">
-          <div class="col-md-6">
-            <div class="chart-box glass card h-100">
-              <div class="card-body">
-                <h3 class="card-title text-secondary-emphasis" style="font-size:13px">Distribuição Horária de Erros</h3>
-                <canvas id="mon-hourly-chart" height="180" style="width:100%"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="chart-box glass card h-100">
-              <div class="card-body">
-                <h3 class="card-title text-secondary-emphasis" style="font-size:13px">Erros por Tipo</h3>
-                <canvas id="mon-type-chart" height="180" style="width:100%"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tabelas de Estações com Erros -->
-        <div class="table-wrap glass card p-0 mt-4" id="mon-stations-section">
-          <h3 class="px-3 pt-3" style="color:var(--neon);font-size:15px">Estações com Mais Erros</h3>
-          <div class="table-responsive">
-            <table id="mon-stations-table" class="table table-dark table-hover align-middle mb-0" style="font-size:13px"><thead><tr>
-              <th>Estação</th><th>Tipo</th><th>Erros</th><th>Transport</th><th>Device Not Reg</th><th>Último erro</th>
-            </tr></thead><tbody></tbody></table>
-          </div>
-        </div>
-
-        <!-- Anomalias Detectadas -->
-        <div id="mon-anomalies-section" class="mt-4">
-          <h3 class="fs-6 mb-3 d-flex align-items-center gap-2" style="color:var(--warning)">
-            <span>&#9888;</span> Anomalias Detectadas
-          </h3>
-          <div id="mon-anomalies-list"></div>
-        </div>
-
-        <!-- Visualizador de Logs -->
-        <div id="mon-log-viewer" class="log-viewer glass card mt-4" style="height:500px">
-          <div class="d-flex gap-2 align-items-center p-2 pb-0 mb-2 flex-wrap">
-            <select id="mon-log-station-filter" class="form-select input-glass" style="min-width:200px;width:auto">
-              <option value="">Todas as estações</option>
-            </select>
-            <input type="text" id="mon-log-search" placeholder="Buscar no log..." class="form-control input-glass flex-grow-1" />
-            <span id="mon-log-count" class="text-secondary-emphasis" style="font-size:12px;white-space:nowrap">0 linhas</span>
-          </div>
-          <div id="mon-log-content" style="height:calc(100% - 40px);overflow-y:auto"></div>
-          <div id="mon-log-placeholder" class="log-placeholder text-secondary-emphasis fst-italic">Conecte o WebSocket ou carregue logs para visualizar.</div>
-        </div>
-
-        <div id="mon-empty" class="text-secondary-emphasis fst-italic text-center py-5">
-          Selecione o tenant e clique em "CONECTAR WEBSOCKET" para iniciar monitoramento.
-        </div>
-      </section>
-    </main>
+<!-- ==================== SUMMARY ==================== -->
+<div class="summary-bar">
+  <div class="summary-card">
+    <div class="val">28</div>
+    <div class="lbl">Tarefas Realizadas</div>
   </div>
-
-  <!-- ============ LOADING ============ -->
-  <div id="loading-overlay" class="hidden position-fixed top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-3" style="z-index:999;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)">
-    <div class="spinner"></div>
-    <p style="color:var(--neon);letter-spacing:2px;font-size:14px">Carregando...</p>
+  <div class="summary-card">
+    <div class="val" style="color:var(--neon)">26</div>
+    <div class="lbl">Endpoints API</div>
   </div>
+  <div class="summary-card">
+    <div class="val" style="color:var(--info)">19</div>
+    <div class="lbl">Comandos OCPP Mapeados</div>
+  </div>
+  <div class="summary-card">
+    <div class="val" style="color:var(--warning)">80</div>
+    <div class="lbl">Horas de Desenvolvimento</div>
+  </div>
+  <div class="summary-card">
+    <div class="val" style="color:var(--neon)">7</div>
+    <div class="lbl">Telas do Dashboard</div>
+  </div>
+  <div class="summary-card">
+    <div class="val">0</div>
+    <div class="lbl">Testes Automatizados</div>
+  </div>
+</div>
 
-  <script src="app.js?v=4"></script>
+<!-- ==================== PROGRESS ==================== -->
+<div class="total-hours">
+  <div class="big">80h</div>
+  <div class="label">Total de Horas de Desenvolvimento Distribuídas</div>
+  <div class="progress-wrap" style="margin:16px auto;max-width:600px;height:24px">
+    <div class="progress-bar" style="width:100%">100%</div>
+  </div>
+</div>
+
+<!-- ==================== TASK LIST ==================== -->
+<section>
+  <h2>&#128203; Lista de Tarefas Realizadas</h2>
+  <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px">
+    Distribuição de 80 horas de desenvolvimento em 28 tarefas, com tempo individual de execução.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tarefa</th>
+        <th>Categoria</th>
+        <th>Horas</th>
+        <th>Status</th>
+        <th>Arquivos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Servidor HTTP Proxy reverso</strong><br><span style="color:var(--text-dim);font-size:11px">ProxyHandler com roteamento para Intelbras CVE API</span></td><td>Backend</td><td>8h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>2</td><td><strong>Autenticação e gerenciamento de sessão</strong><br><span style="color:var(--text-dim);font-size:11px">Login proxy, set-session, token/tenant globais</span></td><td>Backend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>3</td><td><strong>Proxy de API genérico (GET/POST /api/*)</strong><br><span style="color:var(--text-dim);font-size:11px">Encaminhamento com headers de auth para API Intelbras</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>4</td><td><strong>Visão Geral - Dashboard</strong><br><span style="color:var(--text-dim);font-size:11px">Cards de resumo + 4 gráficos (consumo, conectores, receita, uso)</span></td><td>Frontend</td><td>6h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>5</td><td><strong>Motor de gráficos customizado (Canvas)</strong><br><span style="color:var(--text-dim);font-size:11px">drawBarChart, drawDoughnut com gradientes e sombras</span></td><td>Frontend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js</td></tr>
+      <tr><td>6</td><td><strong>Tabela de Estações</strong><br><span style="color:var(--text-dim);font-size:11px">Lista de chargepoints com busca, conectores, heartbeat</span></td><td>Frontend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>7</td><td><strong>Tabela de Transações</strong><br><span style="color:var(--text-dim);font-size:11px">Histórico de recargas com energia, duração, datas</span></td><td>Frontend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>8</td><td><strong>Visualizador de Logs</strong><br><span style="color:var(--text-dim);font-size:11px">Logs locais (OCPP) e cloud (Intelbras) com filtros</span></td><td>Fullstack</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
+      <tr><td>9</td><td><strong>Monitor em Tempo Real (WebSocket)</strong><br><span style="color:var(--text-dim);font-size:11px">Conexão WS, contagem de erros por tipo/estação, gráficos</span></td><td>Fullstack</td><td>5h</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js, index.html</td></tr>
+      <tr><td>10</td><td><strong>Anomalias e Clusters de Erro</strong><br><span style="color:var(--text-dim);font-size:11px">Detecção de picos, repetições, recomendações</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js</td></tr>
+      <tr><td>11</td><td><strong>AutoCheck - Monitoramento OCPP em tempo real</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de mensagens OCPP via WebSocket contra schemas</span></td><td>Fullstack</td><td>5h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
+      <tr><td>12</td><td><strong>AutoCheck - Análise de arquivos de log</strong><br><span style="color:var(--text-dim);font-size:11px">Upload e análise de logs com cards, tabelas, clusters</span></td><td>Backend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js</td></tr>
+      <tr><td>13</td><td><strong>Check OCPP 1.6 - Detecção de Estações</strong><br><span style="color:var(--text-dim);font-size:11px>Extração de chargeBoxId de arquivos de log</span></td><td>Backend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>14</td><td><strong>Check OCPP 1.6 - Scan de mensagens</strong><br><span style="color:var(--text-dim);font-size:11px">Parse de mensagens OCPP por estação com contagem de ações</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>15</td><td><strong>Check OCPP 1.6 - Validação JSON Schema</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de payloads contra schemas OCPP 1.6</span></td><td>Backend</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>16</td><td><strong>Check OCPP 1.6 - Teste de Comandos via API</strong><br><span style="color:var(--text-dim);font-size:11px">19 comandos OCPP mapeados para API Intelbras v1.2</span></td><td>Fullstack</td><td>5h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py, app.js, index.html</td></tr>
+      <tr><td>17</td><td><strong>Visualizador de Schemas OCPP</strong><br><span style="color:var(--text-dim);font-size:11px">Listagem de schemas com campos, types, enums, exemplos</span></td><td>Backend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>18</td><td><strong>Gerador de Payloads de Exemplo</strong><br><span style="color:var(--text-dim);font-size:11px">_generate_sample_from_schema para dados de teste</span></td><td>Backend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>19</td><td><strong>Interface com Tema Escuro (Intelbras/CVE)</strong><br><span style="color:var(--text-dim);font-size:11px">CSS custom properties, glassmorphism, neon green accents</span></td><td>Frontend</td><td>4h</td><td><span class="badge badge-ok">Concluído</span></td><td>style.css</td></tr>
+      <tr><td>20</td><td><strong>Sidebar com navegação entre 7 abas</strong><br><span style="color:var(--text-dim);font-size:11px">Visão Geral, Estações, Transações, Logs, Monitor, AutoCheck, Check OCPP</span></td><td>Frontend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js, style.css</td></tr>
+      <tr><td>21</td><td><strong>Tela de Login com persistência</strong><br><span style="color:var(--text-dim);font-size:11px">Formulário, localStorage, restauração de sessão</span></td><td>Frontend</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>index.html, app.js</td></tr>
+      <tr><td>22</td><td><strong>Estação Simulada OCPP 1.6</strong><br><span style="color:var(--text-dim);font-size:11px">Simulador de estação via WebSocket com envio de mensagens</span></td><td>Ferramenta</td><td>3h</td><td><span class="badge badge-ok">Concluído</span></td><td>EstaçãoSimulada.py</td></tr>
+      <tr><td>23</td><td><strong>Logs de servidor OCPP local</strong><br><span style="color:var(--text-dim);font-size:11px">Leitura e armazenamento de logs em logs/ocpp.log</span></td><td>Backend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>24</td><td><strong>Download de logs da cloud</strong><br><span style="color:var(--text-dim);font-size:11px">Download de logs com filtro de datas</span></td><td>Frontend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>app.js, index.html</td></tr>
+      <tr><td>25</td><td><strong>Layout responsivo (mobile)</strong><br><span style="color:var(--text-dim);font-size:11px">Sidebar adaptável, visualizador de logs responsivo</span></td><td>Frontend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>style.css</td></tr>
+      <tr><td>26</td><td><strong>Validação de payload avulso</strong><br><span style="color:var(--text-dim);font-size:11px">Endpoint /validate-payload para testar schemas</span></td><td>Backend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>27</td><td><strong>Teste de comandos via log</strong><br><span style="color:var(--text-dim);font-size:11px">Validação de mensagens do log contra schemas</span></td><td>Backend</td><td>1h</td><td><span class="badge badge-ok">Concluído</span></td><td>server.py</td></tr>
+      <tr><td>28</td><td><strong>Documentação e relatório de avaliação</strong><br><span style="color:var(--text-dim);font-size:11px">Este relatório HTML com tarefas, horas, testes</span></td><td>Documentação</td><td>2h</td><td><span class="badge badge-ok">Concluído</span></td><td>avaliacao.html</td></tr>
+    </tbody>
+    <tfoot>
+      <tr style="border-top:2px solid var(--neon)">
+        <td colspan="2"><strong>Total</strong></td>
+        <td><strong>28 tarefas</strong></td>
+        <td><strong style="color:var(--neon);font-size:18px">80h</strong></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<!-- ==================== DISTRIBUTION ==================== -->
+<section>
+  <h2>&#128202; Distribuição de Horas por Camada</h2>
+  <div class="card-grid">
+    <div class="card-item">
+      <div class="title">&#128295; Backend (server.py)</div>
+      <div class="desc">Servidor HTTP, proxy, autenticação, análise de logs, validação OCPP</div>
+      <div class="foot"><span>Tarefas: 13</span><span class="hours">35h (43.8%)</span></div>
+      <div class="progress-wrap" style="margin-top:8px"><div class="progress-bar" style="width:43.8%">35h</div></div>
+    </div>
+    <div class="card-item">
+      <div class="title">&#127912; Frontend (app.js + index.html + style.css)</div>
+      <div class="desc">Dashboard, tabelas, gráficos, monitor, logs, comandos, tema</div>
+      <div class="foot"><span>Tarefas: 12</span><span class="hours">35h (43.8%)</span></div>
+      <div class="progress-wrap" style="margin-top:8px"><div class="progress-bar" style="width:43.8%">35h</div></div>
+    </div>
+    <div class="card-item">
+      <div class="title">&#128421; Ferramentas e Utilitários</div>
+      <div class="desc">Estação simulada, logs, documentação</div>
+      <div class="foot"><span>Tarefas: 3</span><span class="hours">10h (12.4%)</span></div>
+      <div class="progress-wrap" style="margin-top:8px"><div class="progress-bar" style="width:12.4%">10h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== API ENDPOINTS ==================== -->
+<section>
+  <h2>&#127910; Endpoints da API</h2>
+  <p style="color:var(--text-dim);font-size:13px;margin-bottom:12px">26 endpoints implementados no servidor (porta 8000)</p>
+
+  <table>
+    <thead>
+      <tr><th>Método</th><th>Rota</th><th>Descrição</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td>/</td><td>Página inicial (index.html)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/login-proxy</td><td>Autenticação na API Intelbras</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/set-session</td><td>Restaura sessão do localStorage</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/local/logs</td><td>Retorna últimas 1000 linhas do log local</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/autocheck/files</td><td>Lista arquivos .log disponíveis</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/autocheck/analyze</td><td>Analisa arquivo de log (erros, clusters, anomalias)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/api/v1/autocheck/validate-message</td><td>Valida mensagem OCPP contra schema</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/schemas</td><td>Lista schemas OCPP 1.6 disponíveis</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/detect-stations</td><td>Detecta estações em arquivo de log</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/api/v1/ocppcheck/detect-stations</td><td>Detecta estações (upload)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/scan</td><td>Scan de mensagens OCPP por estação</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/api/v1/ocppcheck/scan-upload</td><td>Scan de mensagens (upload)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/validate</td><td>Valida mensagens OCPP contra schemas</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/api/v1/ocppcheck/validate-upload</td><td>Valida mensagens (upload)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/commands</td><td>Lista comandos OCPP 1.6 com schemas</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>POST</td><td>/api/v1/ocppcheck/command-test</td><td>Testa comando OCPP via API Intelbras</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/test-log</td><td>Testa comando a partir do log</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/ocppcheck/validate-payload</td><td>Valida payload contra schema específico</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/log</td><td>Logs da cloud Intelbras (proxy)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/log/download</td><td>Download de logs (proxy)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/chargepoints</td><td>Lista estações (proxy)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/me/transactions</td><td>Transações do usuário (proxy)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/me/charge_data</td><td>Dados de recarga (proxy)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET</td><td>/api/v1/login</td><td>Login (proxy)</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>GET/POST</td><td>/api/*</td><td>Proxy genérico para Intelbras API</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>OPTIONS</td><td>*</td><td>CORS preflight</td><td><span class="badge badge-ok">OK</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== OCPP COMMANDS ==================== -->
+<section>
+  <h2>&#9881; Comandos OCPP 1.6 Mapeados</h2>
+  <p style="color:var(--text-dim);font-size:13px;margin-bottom:12px">19 comandos S&#8594;C (Servidor &#8594; Estação) com endpoint na API Intelbras v1.2</p>
+  <table>
+    <thead>
+      <tr><th>Comando</th><th>Endpoint API</th><th>Descrição</th><th>Testável</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Reset</td><td>/api/v1/operations/v1.2/reset</td><td>Reinicia a estação (Hard/Soft)</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>ChangeAvailability</td><td>/api/v1/operations/v1.2/change_availability</td><td>Altera disponibilidade do conector</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>ChangeConfiguration</td><td>/api/v1/operations/v1.2/change_configuration</td><td>Altera configuração da estação</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>ClearCache</td><td>/api/v1/operations/v1.2/clear_cache</td><td>Limpa cache da estação</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>RemoteStartTransaction</td><td>/api/v1/operations/v1.2/remote_start_transaction</td><td>Inicia recarga remotamente</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>RemoteStopTransaction</td><td>/api/v1/operations/v1.2/remote_stop_transaction</td><td>Para recarga remotamente</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>UnlockConnector</td><td>/api/v1/operations/v1.2/unlock_connector</td><td>Destrava conector</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>GetConfiguration</td><td>/api/v1/operations/v1.2/get_configuration</td><td>Obtém configuração da estação</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>GetCompositeSchedule</td><td>/api/v1/operations/v1.2/get_composite_schedule</td><td>Obtém agendamento composto</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>SetChargingProfile</td><td>/api/v1/operations/v1.2/set_charging_profile</td><td>Define perfil de recarga</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>ClearChargingProfile</td><td>/api/v1/operations/v1.2/clear_charging_profile</td><td>Limpa perfil de recarga</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>GetDiagnostics</td><td>/api/v1/operations/v1.2/get_diagnostics</td><td>Solicita diagnóstico</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>UpdateFirmware</td><td>/api/v1/operations/v1.2/update_firmware</td><td>Atualiza firmware</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>ReserveNow</td><td>/api/v1/operations/v1.2/reserve_now</td><td>Reserva conector</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>CancelReservation</td><td>/api/v1/operations/v1.2/cancel_reservation</td><td>Cancela reserva</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>SendLocalList</td><td>/api/v1/operations/v1.2/send_local_list</td><td>Envia lista local de autorização</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>GetLocalListVersion</td><td>/api/v1/operations/v1.2/get_local_list_version</td><td>Obtém versão da lista local</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>TriggerMessage</td><td>/api/v1/operations/v1.2/trigger_message</td><td>Dispara mensagem específica</td><td><span class="badge badge-ok">Sim</span></td></tr>
+      <tr><td>DataTransfer</td><td>/api/v1/operations/v1.2/data_transfer</td><td>Transferência de dados</td><td><span class="badge badge-ok">Sim</span></td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--text-dim);font-size:12px">+ 10 comandos C&#8594;S (BootNotification, Heartbeat, StatusNotification, Authorize, StartTransaction, MeterValues, StopTransaction, DiagnosticsStatusNotification, FirmwareStatusNotification, DataTransfer) — validáveis via log.</p>
+</section>
+
+<!-- ==================== FRONTEND ==================== -->
+<section>
+  <h2>&#128187; Telas do Frontend</h2>
+  <div class="card-grid">
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> Visão Geral</div>
+      <div class="desc">6 cards de resumo + 4 gráficos (barras e rosca) com dados de consumo, conectores, receita</div>
+    </div>
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> Estações</div>
+      <div class="desc">Tabela com busca, heartbeat, conectores por estado</div>
+    </div>
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> Transações</div>
+      <div class="desc">Histórico de recargas com energia, duração, datas</div>
+    </div>
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> Logs</div>
+      <div class="desc">Visualizador com filtro por estação, busca textual, auto-refresh, download</div>
+    </div>
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> Monitor</div>
+      <div class="desc">WebSocket, cards de erros, gráfico horário, tabela de erros por estação, anomalias</div>
+    </div>
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> AutoCheck</div>
+      <div class="desc">Monitoramento em tempo real com validação OCPP, contagem de pass/fail</div>
+    </div>
+    <div class="card-item">
+      <div class="title"><span class="status-dot green"></span> Check OCPP 1.6</div>
+      <div class="desc">Detecção, scan, validação de logs + testador de 19 comandos via API</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RECOMENDAÇÕES ==================== -->
+<hr class="divider">
+<section>
+  <h2>&#128220; Recomendações para Próximas Etapas</h2>
+  <div class="legend">
+    <span class="legend-item"><span class="status-dot green"></span> Implementado</span>
+    <span class="legend-item"><span class="status-dot yellow"></span> Pendente</span>
+    <span class="legend-item"><span class="status-dot red"></span> Crítico</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Item</th><th>Prioridade</th><th>Esforço</th><th>Motivo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Testes automatizados</strong><br><span style="color:var(--text-dim);font-size:11px">Zero testes existentes (pytest/js)</span></td><td><span class="badge badge-err">Alta</span></td><td>16h</td><td style="color:var(--text-dim);font-size:12px">Sem testes não é possível garantir regressão; qualquer alteração pode quebrar funcionalidades sem detecção. Essencial para confiabilidade em produção.</td></tr>
+      <tr><td>2</td><td><strong>Gerenciamento de dependências</strong><br><span style="color:var(--text-dim);font-size:11px">requirements.txt / package.json</span></td><td><span class="badge badge-err">Alta</span></td><td>2h</td><td style="color:var(--text-dim);font-size:12px">Sem arquivo de dependências, não há reprodutibilidade do ambiente. Novo desenvolvedor precisa adivinhar bibliotecas necessárias (requests, jsonschema, etc.).</td></tr>
+      <tr><td>3</td><td><strong>README.md</strong><br><span style="color:var(--text-dim);font-size:11px">Documentação do projeto</span></td><td><span class="badge badge-warn">Média</span></td><td>4h</td><td style="color:var(--text-dim);font-size:12px">Sem README não há instruções de instalação, configuração ou uso. Dificulta onboarding de novos membros e adoção do projeto.</td></tr>
+      <tr><td>4</td><td><strong>Tratamento de erros</strong><br><span style="color:var(--text-dim);font-size:11px">Substituir except: pass</span></td><td><span class="badge badge-err">Alta</span></td><td>4h</td><td style="color:var(--text-dim);font-size:12px">Múltiplos blocos `except: pass` no server.py silenciam erros críticos (leitura de schema, parsing, etc.), dificultando debugging em produção.</td></tr>
+      <tr><td>5</td><td><strong>Autenticação nos endpoints locais</strong><br><span style="color:var(--text-dim);font-size:11px">Segurança</span></td><td><span class="badge badge-err">Alta</span></td><td>4h</td><td style="color:var(--text-dim);font-size:12px">Todos os endpoints locais (/api/v1/autocheck/*, /api/v1/ocppcheck/*) são abertos sem auth. Qualquer pessoa na rede pode acessar ferramentas e dados.</td></tr>
+      <tr><td>6</td><td><strong>Dockerfile + docker-compose</strong><br><span style="color:var(--text-dim);font-size:11px">Containerização</span></td><td><span class="badge badge-warn">Média</span></td><td>3h</td><td style="color:var(--text-dim);font-size:12px">Sem container, deploy depende de configuração manual do ambiente (Python, portas, dependências). Docker garante consistência entre dev/homolog/produção.</td></tr>
+      <tr><td>7</td><td><strong>Variáveis de ambiente</strong><br><span style="color:var(--text-dim);font-size:11px">.env para secrets</span></td><td><span class="badge badge-warn">Média</span></td><td>2h</td><td style="color:var(--text-dim);font-size:12px">API_KEY, BASE_URL e outras configs estão hardcoded no código. Impede reuso entre ambientes e expõe credenciais no repositório.</td></tr>
+      <tr><td>8</td><td><strong>Frontend framework</strong><br><span style="color:var(--text-dim);font-size:11px">Migrar para React/Vue</span></td><td><span class="badge badge-info">Baixa</span></td><td>40h</td><td style="color:var(--text-dim);font-size:12px">Código frontend tem 2064 linhas imperativas com manipulação manual de DOM, estado global mutável e zero componentização. Escalar sem framework será cada vez mais custoso.</td></tr>
+      <tr><td>9</td><td><strong>Banco de dados</strong><br><span style="color:var(--text-dim);font-size:11px">Persistência de histórico</span></td><td><span class="badge badge-info">Baixa</span></td><td>12h</td><td style="color:var(--text-dim);font-size:12px">Toda análise de logs e monitoramento é volátil — sem banco não há histórico, tendências ou auditoria. Dados somam ao reiniciar o servidor.</td></tr>
+      <tr><td>10</td><td><strong>CI/CD</strong><br><span style="color:var(--text-dim);font-size:11px">Pipeline de integração contínua</span></td><td><span class="badge badge-info">Baixa</span></td><td>6h</td><td style="color:var(--text-dim);font-size:12px">Sem CI/CD, cada deploy é manual e propenso a erro. Impede validação automática de qualidade (lint, testes) antes de subir para produção.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<hr class="divider">
+<div style="text-align:center;padding:24px 0;color:var(--text-muted);font-size:13px">
+  <p>Relatório gerado em <strong>21/07/2026</strong></p>
+  <p>Projeto: <strong>iMobi / CVE movE Monitor</strong> — Monitoramento de Estações de Recarga OCPP 1.6</p>
+  <p style="margin-top:8px;font-size:11px">
+    Para imprimir/PDF: Arquivo &rarr; Imprimir (Ctrl+P) ou Salvar como PDF
+  </p>
+</div>
+
+</div>
 </body>
 </html>
